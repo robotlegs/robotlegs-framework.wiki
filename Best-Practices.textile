@@ -201,12 +201,16 @@ This event can now be received by other Mediators or execute a command. The Medi
 
 h3. Listening for View Component Events
 
-A Mediator is responsible for listening to events dispatched by the view component being mediated. This can be a single component, such as a TextField or Button, or a complex hierarchy of nested components. When a view component event has been added to a mediator it will be handled by the class method designated to handle the event. When the event is received, the mediator will examine the payload of the event, the current state of the view component
+A Mediator is responsible for listening to events dispatched by the view component being mediated. This can be a single component, such as a TextField or Button, or a complex hierarchy of nested components. When a view component event has been added to a mediator it will be handled by the class method designated to handle the event. As with framework events, the _addEventListenerTo_ convenience method is the prefferred syntax for adding event listeners to a mediator:
 
-*examine the payload of the event (if it exists)
-*examine the current state of the view component
-*perform work on the view component as required
-*send framework events to notify other actors that something has occurred
+@addEventListenerTo(myMediatedViewComponent, SomeEvent.USER_DID_SOMETHING, handleUserDidSomethingEvent)@
+
+In response to an event received from a view component, a mediator might:
+
+* examine the payload of the event (if it exists)
+* examine the current state of the view component
+* perform work on the view component as required
+* send framework events to notify other actors that something has occurred
 
 h3. Accessing Proxies via a Mediator
 
