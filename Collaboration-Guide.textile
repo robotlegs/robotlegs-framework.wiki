@@ -7,14 +7,14 @@ Create a free "GitHub account":http://github.com/plans and then read through som
 * "Git Cheat Sheet":http://cheat.errtheblog.com/s/git
 * "Git Ready - learn git one commit at a time":http://www.gitready.com/
 
-h2. Help write documentation
+h2. Help fill the Knowledge base
 
-We're starting off with a Collaborative Robotlegs [[FAQ]]. If your English is a little shaky, you can fork the "framework":http://github.com/robotlegs/robotlegs-framework and edit your own Wiki. Then just send a message to the "discussion group":http://groups.google.com/group/robotlegs or to the "Robotlegs GitHub User":http://github.com/robotlegs/
+You can add to: "knowledge.robotlegs.org":http://knowledge.robotlegs.org
 
 h2. Help build the static Robotlegs Website
 
 You can fork this repository: "robotlegs/robotlegs.github.com":http://github.com/robotlegs/robotlegs.github.com
 
-h2. Help improve the framework?
+h2. Help improve the framework
 
 You can fork this repository: "robotlegs/robotlegs-framework":http://github.com/robotlegs/robotlegs-framework
