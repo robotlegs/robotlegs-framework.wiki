@@ -22,6 +22,8 @@ Include the SWC in your build path.
 
 _*please note* Robotlegs is currently not compatible with projects compiled with the Flash IDE. This is due to a limitation with the IDE, as it will not recognize custom metadata tags._
 
+_*please note* Test._
+
 h2. Terminology
 
 Contexts, Mediators, View Components, Models, Services and Commands.
