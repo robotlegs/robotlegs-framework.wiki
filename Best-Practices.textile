@@ -420,7 +420,7 @@ h3(#manualmediation). Manually Mediation of View Components
 
 There are occasions where the automatic mediation of view components is not desired, or impossible. In these cases, it is possible to manually create the Mediator instance for a class:
 
-<pre>mediatorMap.createMediator(contextView);</pre>
+<pre>mediatorMap.createMediator(viewComponent);</pre>
 
 The above assumes that the view component was previously mapped to a mediator using the _mapView()_ method of the _mediatorMap_.
 
