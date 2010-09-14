@@ -1,8 +1,6 @@
-h1. Robotlegs
+h2. Robotlegs: A pure AS3 micro-architecture for Flash and Flex
 
-Robotlegs is a pure AS3 micro-architecture for Flash and Flex application development.
-
-Robotlegs helps you design loosely-coupled components that are easy to test, helps you wire those components together, and provides a simple mechanism for communicating between them.
+Robotlegs is a lightweight AS3 MVCS Micro-Architecture inspired by PureMVC. Robotlegs was created to provide a small, loosly coupled application framework that is easy to test. Where other frameworks are plagued with coupling and Singletons, Robotlegs has none. Bolier plate? Robotlegs avoids it. It is the framework you’ve been looking for.
 
 h2. Installation
 
@@ -85,7 +83,7 @@ If you are building a plain ActionScript application, your main Sprite (entry po
     {
     	import flash.display.Sprite;
     	import net.boyblack.robotlegs.demos.hello.HelloContext;
-
+      
     	public class HelloActionScript extends Sprite
     	{
     		private var context:HelloContext;
@@ -115,13 +113,13 @@ To get a reference to the concrete event that triggered a Command, you must decl
     {
     	[Inject]
     	public var event:SystemEvent;
-
+      
     	[Inject]
     	public var userProxy:UserProxy;
-
+      
     	[Inject]
     	public var messageProxy:MessageProxy;
-
+      
     	override public function execute():void
     	{
     		if ( userProxy.userLoggedIn )
@@ -153,10 +151,10 @@ A Mediator might look something like this:
     {
     	[Inject]
     	public var helloForm:HelloForm;
-
+      
     	[Inject]
     	public var messageProxy:MessageProxy;
-
+      
     	override public function onRegister():void
     	{
     		// View Listeners
@@ -164,12 +162,12 @@ A Mediator might look something like this:
     		// Context Listeners
     		addEventListenerTo( eventDispatcher, MessageProxyEvent.MESSAGE_ADDED, whenMessageAdded );
     	}
-
+      
     	private function onFormSubmitted( e:HelloFormEvent ):void
     	{
     		messageProxy.addMessage( helloForm.getMessage() );
     	}
-
+      
     	private function whenMessageAdded( e:MessageProxyEvent ):void
     	{
     		helloForm.messageTxt.setFocus();
@@ -189,8 +187,6 @@ NOTE: addEventListenerTo() is a convenience method. It keeps track of any listen
 **Proxies**
 
 Proxies are much like Mediators, but instead of wrapping View Components, they manage access to data (or Models).
-
-Proxies should not listen to the Context's event bus, and therefore they are provided with one-way EventDispatchers called EventBroadcasters (a simple wrapper around the EventDispatcher that limits it's API).
 
 **Services**
 
