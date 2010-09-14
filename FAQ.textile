@@ -1,13 +1,17 @@
 h1. Robotlegs AS3
 
-h3. I want to help document, can I add to this FAQ?
+h2. I want to help write documentation, can I add to this FAQ?
 
-Yes, that would be awesome of you. If we switch to another format we'll bring this stuff with us. It'll be great.
+Really, you want to help document the project? That's amazing. If we switch to another format we'll bring this stuff with us. It'll be great.
 
-h3. What if it's not a question, but just a cool tip?
+h2. What if it's not a question, but just a cool tip?
 
 Well, you could file it under [[Cool Tips]]. Lol.
 
-h3. But there's nothing here yet. What should I do?
+h2. But there's nothing here yet. What should I do?
 
 Go [[Home]], check out the [[Overview]], build an app, and then come back and add an [[FAQ]] or a [[Cool Tip]].
+
+h2. Where can I go to ask the humans some questions along the way (and make outrageous suggestions regarding the codebase)?
+
+You can send electronic mail to the "Robotlegs Discussion Group":http://groups.google.com/group/robotlegs
