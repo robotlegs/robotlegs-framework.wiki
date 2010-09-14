@@ -1,4 +1,4 @@
-<div align="center">!=http://joelhooks.com/wp-content/uploads/2009/07/robotlegssketchsmall.gif!<p><strong>Documentation for Robotlegs v1.0.0</strong></p></div>
+<div align="center">!=http://joelhooks.com/wp-content/uploads/2009/07/robotlegssketchsmall.gif!<p><strong>Documentation for Robotlegs v1.1.2</strong></p></div>
 h2. Table of Contents
 
 # *"What is Robotlegs":#whatisrobotlegs*
@@ -128,7 +128,7 @@ h4. mapClass
 mapClass provides a _unique_ instance of the mapped class for each injection request.
 
 <pre>//someplace in your application where mapping/configuration occurs
-injector.mapClass(MyClass);</pre>
+injector.mapClass(MyClass, MyClass);</pre>
 
 
 <pre>//in the first class to receive injections
@@ -142,11 +142,11 @@ public var myClassInstance:MyClass</pre>
 
 Each of the injections above will provide a _unique_ instance of MyClass to fulfill the request.
 
-<pre>mapClass(whenAskedFor:Class, named:String = null)</pre>
+<pre>mapClass(whenAskedFor:Class, instantiateClass:Class,  named:String = ""):*;</pre>
 
 The injector provides a method for instantiating mapped objects:
 
-<pre>injector.mapClass(MyClass);
+<pre>injector.mapClass(MyClass, MyClass);
 var myClassInstance:MyClass = injector.instantiate(MyClass);</pre>
 
 This provides an instance of your object and all mapped injection points contained in the object are filled.
