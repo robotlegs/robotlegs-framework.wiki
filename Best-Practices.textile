@@ -97,7 +97,8 @@ mapValue is used to map a specific instance of an object to an injector. When as
 <pre>//someplace in your application where mapping/configuration occurs
 var myClassInstance:MyClass = new MyClass();
 mapValue(MyClass, myClassInstance);
---
+
+
 //in the class to receive injections
 [Inject]
 public var myClassInstance:MyClass</pre>
@@ -110,11 +111,13 @@ mapClass provides a unique instance of the mapped class for each injection reque
 
 <pre>//someplace in your application where mapping/configuration occurs
 mapValue(MyClass, MyClass);
---
+
+
 //in the first class to receive injections
 [Inject]
 public var myClassInstance:MyClass</pre>
---
+
+
 //in the second class to receive injections
 [Inject]
 public var myClassInstance:MyClass</pre>
@@ -127,11 +130,13 @@ mapSingleton provides a single instance of the requested class for every injecti
 
 <pre>//someplace in your application where mapping/configuration occurs
 mapSingleton(MyClass);
---
+
+
 //in the first class to receive injections
 [Inject]
 public var myClassInstance:MyClass</pre>
---
+
+
 //in the second class to receive injections
 [Inject]
 public var myClassInstance:MyClass</pre>
@@ -148,7 +153,8 @@ mapSingletonOg(IMyClass, MyClass); //MyClass implements IMyClass
 //in the first class to receive injections
 [Inject]
 public var myClassInstance:IMyClass</pre>
---
+
+
 //in the second class to receive injections
 [Inject]
 public var myClassInstance:IMyClass</pre>
@@ -165,7 +171,8 @@ mapView accepts a view class, MyAwesomeWidget, or a fully qualified class name f
 
 <pre>//someplace in your application where mapping/configuration occurs
 mapView(MyAwesomeWidget, MyAwesomeWidgetMediator); 
---
+
+
 //somewhere inside of the contextView's display list
 var myAwesomeWidget:MyAwesomeWidget = new MyAwesomeWidget();
 this.addChild(myAwesomeWidget); //the ADDED_TO_STAGE event is dispatched, which triggers the view component to be mediated</pre>
@@ -188,7 +195,8 @@ The strongly typed event class optional parameter is used as extra protection ag
 
 <pre>//someplace in your application where mapping/configuration occurs
 mapEvent(MyCoolCommand, MyAppDataEvent.DATA_WAS_RECEIVED, MyAppDataEvent); 
---
+
+
 //in another framework actor an event is dispatched
 //this triggers the mapped command which is subsequently executed
 dispatchEvent(new MyAppDataEvent(MyAppDataEvent.DATA_WAS_RECEIVED, someTypedPayload))</pre>
