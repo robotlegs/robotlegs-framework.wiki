@@ -27,4 +27,7 @@ Next major release
 
 h2. Wishlist / Under Consideration
 
-* Example
+* MediatorMap: map multiple mediators to the same view component
+* MediatorMap: map mediators to abstract classes and interfaces
+* MediatorMap and ViewMap: subscribe to a centralized context view event listener
+* Centralized context view event listener: ability to listen to arbitrary events
