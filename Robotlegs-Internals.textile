@@ -5,13 +5,13 @@ h1. Robotlegs Internals
 
 h3. What Is This?
 
-This document explains the mechanics of the Robotlegs framework. I'm going to avoid the theory (design) and focus purely on how Robotlegs fits together.
+This document explains the mechanics of the Robotlegs framework. I'm going to avoid the theory (design) and focus purely on how Robotlegs fits together. There are a number of documents that focus on how to use Robotlegs, but this document will work from the inside-out: how might one go about building a framework like Robotlegs?
 
 h3. Who Are You?
 
 1. You're a Flash/Flex developer who's interested in Robotlegs.
 
-2. You understand the mechanics of AS3: classes, instances, inheritance, polymorphism, composition, primitives, references, garbage collection and interfaces.
+2. You understand the mechanics of AS3: classes, instances, interfaces, inheritance, polymorphism, composition, primitives, references and garbage collection.
 
 3. You are familiar with the design aspects of programming: coupling, cohesion, architecture and design.
 
@@ -19,7 +19,7 @@ h3. What Do You Need?
 
 To follow along, you'll need the Robotlegs v1.1.0 SWC:
 
-"http://github.com/robotlegs/robotlegs-framework/downloads":http://github.com/robotlegs/robotlegs-framework/downloads
+http://github.com/robotlegs/robotlegs-framework/downloads
 
 Create a new project and add the SWC to your source path.
 
@@ -54,6 +54,8 @@ var spr2:Sprite = injector.getInstance(Sprite);
 // Compare them
 trace('identical=' + (spr1 == spr2));
 </pre>
+
+Notice that the container gives us the same instance every time we ask for one - this is because we mapped it as a singleton.
 
 h3. "When I ask for a Sprite, give me a Sprite. A new one, every time."
 
@@ -93,6 +95,8 @@ var obj2:DisplayObject = injector.getInstance(DisplayObject);
 trace('isMovieClip=' + (obj1 is MovieClip));
 </pre>
 
+h3. Ugly Duckling
+
 I said I wouldn't talk about design, but I must point out that the IInjector interface is a little on the ugly side - there are nicer ways to configure these kinds of rules. But there's a practical reason for it's bland style: it's an adapter.
 
 Consider it the smallest set of features that any good DI solution should provide.
@@ -112,7 +116,6 @@ No, it wasn't. You're not really supposed to use it directly. For configuration,
 h3. "This is all very long winded, you suck."
 
 As I said, I'm going to avoid delving into theory/design and just focus on the mechanics for now. The examples above show how dependencies are configured and resolved using the IInjector adapter; things get more interesting when we need to construct complex object graphs with nested dependencies.
-
 
 
 
@@ -188,11 +191,11 @@ public class Bob implements IChauffeur
 }
 </pre>
 
-No metadata! And, the property is available immediately. Brilliant, except that there is a bug in most versions of the Flash Player that throws a spanner in the works. The constructor argument information that we need is not available until after at least one instance of that class has been constructed. This means that the DI container has to create a dummy, throw-away instance whenever it encounters such a class for the first time. It's not a big deal, but it's something to be aware of - especially if your constructors perform actual work.
+No metadata! And, the property is available immediately. Brilliant, except that there is a bug in most versions of the Flash Player (pre 10.1) that throws a spanner in the works: the constructor argument information that we need is not available until after at least one instance of that class has been constructed. This means that the DI container has to create a dummy, throw-away instance whenever it encounters such a class for the first time. It's not a big deal, but it's something to be aware of - especially if your constructors perform actual work.
 
 More info on Constructor vs Setter Injection:
 
-"http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/":http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/
+http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/
 
 
 
@@ -273,7 +276,7 @@ var chauffeur:IChauffeur = injector.getInstance(IChauffeur);
 chauffeur.drive();
 </pre>
 
-
+Let me point out once again that using the IInjector to pull instances out of the container manually (in your application code) is not the recommended usage pattern: doing so turns the container into a Service Locator - one of the very things we are trying to avoid in our application code.
 
 
 
@@ -356,7 +359,15 @@ public function execute(commandClass:Class, payload:Object = null, payloadClass:
 }
 </pre>
 
-Here's where RL makes use of the IInjector adapter. A payload class is temporarily mapped - in the case of an event-triggered-command, the payload will be the event that triggered the command. A command instance is then pulled from the container, having it's dependencies satisfied on the way. How might such a command look?
+Here's where RL makes use of the IInjector adapter. A payload class is temporarily mapped - in the case of an event-triggered-command, the payload will be the event that triggered the command. A command instance is then pulled from the container, having it's dependencies satisfied on the way, and execute is called.
+
+You might have noticed the "instantiate" call. How is this different from "getInstance"?
+
+"instantiate" is used to create an instance of a given class, regardless of whether or not there is a rule for such a class in the container. As such, it must be handed a class, not an interface, and it will *always* create a new instance. It is used by the CommandMap to create new command instances.
+
+"getInstance", on the other hand, can be handed a class, abstract class, or interface, and it will return an instance based on a previously mapped rule. As such, a rule *must* exist or an error will be thrown. Also, multiple calls to "getInstance" might return the same instance, whereas "instantiate" will always return a new instance.
+
+So, with that out of the way, how might a Command look?
 
 <pre>
 public class SomeCommand
@@ -375,8 +386,31 @@ Notice that nobody is holding on to the freshly constructed command instance - i
 
 h4. 6. The Mediator Map
 
-What is a mediator?
+Mediators allow your view components to be completely framework/application-unaware. You can read more about them here:
 
-The Mediator Map listens to the DisplayObjectContainer. You map Mediator Classes to View Component Classes, and the Mediator Map constructs and registers Mediators when their corresponding View Components are added to the stage, anywhere inside the DisplayObjectContainer.
+http://wiki.github.com/robotlegs/robotlegs-framework/best-practices#mediators
 
-[To Be Continued...]
+The Mediator Map listens to the DisplayObjectContainer. You map Mediator Classes to View Component Classes, and the Mediator Map constructs and registers Mediators when their corresponding View Components are added to the stage (anywhere inside the DisplayObjectContainer).
+
+A mediator is mapped like so:
+
+<pre>
+mediatorMap.mapView(SomeView, SomeMediator);
+</pre>
+
+In the same way that the Command Map temporarily maps a rule for the event that triggered the command, the Mediator Map temporarily maps a rule for the view component that the mediator is being created for. A Mediator might look something like this:
+
+<pre>
+public class SomeMediator extends Mediator
+{
+	[Inject]
+	public var view:SomeView;
+
+	override public function onRegister():void
+	{
+		view.doSomething();
+	}
+}
+</pre>
+
+h4. The Context
