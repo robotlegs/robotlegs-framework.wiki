@@ -10,9 +10,10 @@ Next minor release
 * Deprecate Mediator#get/setViewComponent
 * CommandMap#executeCommand
 ** See "Gist":https://gist.github.com/11597e33a30351a2e2ad
-* detain/releaseCommand, OR:
+* detain/releaseCommand, to enable Async Commands OR:
 * register/removeCommand - this might be confusing for switchers, but is consistent with MediatorMap.
-* CommandMap.unmapEvents()
+* CommandMap#unmapEvents()
+* MediatorMap: contextView listener for REMOVED - when contextView is removed from stage
 
 h2. Robotlegs v2.0.0
 
