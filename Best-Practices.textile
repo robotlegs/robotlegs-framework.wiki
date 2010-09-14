@@ -16,7 +16,7 @@ At the heart of any Robotlegs implementation lies the Context. The Context, or C
 
 h2. MVC+S
 
-Robotlegs is equipped with a recommended implementation. This implementation follows the PureMVC implementation of the classic meta-design pattern known as Model-View-Controller (MVC), with the addition of a forth actor called Service. These tiers, throughout this document, are referred to as the "Core actors," or simply "actors."
+Robotlegs is equipped with a recommended implementation. This implementation follows the classic meta-design pattern known as Model-View-Controller (MVC), with the addition of a forth actor called Service. These tiers, throughout this document, are referred to as the "Core actors," or simply "actors."
 
 This standard, or default implementation is meant to serve as an example of suggested best practices. Robotlegs does not intend to tie you to this example in any way, but it is provided as a suggestion. You are free to develop your own implementation to suit your favored nomenclature and development needs. If this is something you pursue, please let us know about it, as we are always interested in new approaches and it can potentially be included in the Robotlegs repository as an alternate implementation.
 
@@ -24,9 +24,9 @@ h3. Context
 
 Like all Robotlegs implementations the MVC+S implementation is centered around on or more Contexts. The context provides a central event bus and takes care of startup and shutdown of the Context.
 
-h3. Model & Proxies
+h3. Model & Models
 
-The Model tier is represented by the Proxy class. Classes that extend Proxy encapsulate and provide an API for data. Proxies send event notifications when work has been performed on the data model. Proxies are generally highly portable entities.
+The Model tier is represented by the Model class. Classes that extend Model encapsulate and provide an API for data. Models send event notifications when work has been performed on the data model. Models are generally highly portable entities.
 
 h3. View & Mediators
 
@@ -38,15 +38,15 @@ The Controller tier is represented by the Command class. Commands are stateless,
 
 h3. Service & Services
 
-The Service tier is represented by the Service class. A class that extends Service is essentially a proxy for communicating with "the outside world" from within an application. Web services, file access, or any action that takes place outside of the scope of your application is appropriate for the Service class. Service classes dispatch system events in response to external events. A Service should be highly portable, encapsulating interaction with an external service.
+The Service tier is represented by the Service class. A class that extends Service is essentially a model for communicating with "the outside world" from within an application. Web services, file access, or any action that takes place outside of the scope of your application is appropriate for the Service class. Service classes dispatch system events in response to external events. A Service should be highly portable, encapsulating interaction with an external service.
 
 h3. Events
 
 Robotlegs utilizes the standard Flash event system for communication between tiers. By utilizing custom events, you are able to send and receive events with strongly typed payloads. Framework actors are able to utilize these events which greatly increases their portability and potential for reuse across applications.
 
-Events are sent from all framework actors: Mediators, Proxies, and Commands. Mediators are the only actors that receive framework events. Commands are triggered in response to framework events. An event can be both received by a Mediator as well as trigger a command.
+Events are sent from all framework actors: Mediators, Models, and Commands. Mediators are the only actors that receive framework events. Commands are triggered in response to framework events. An event can be both received by a Mediator as well as trigger a command.
 
-Proxies and Services to not listen for or respond to events. Doing so would tightly couple them to application specific logic and reduce the potential for portability and reuse.
+Models and Services to not listen for or respond to events. Doing so would tightly couple them to application specific logic and reduce the potential for portability and reuse.
 
 h2. System Events
 
@@ -67,11 +67,11 @@ public class MyCommand extends Command
 	public var event:MyCustomEvent;
 	
 	[Inject]
-	public var proxy:MyProxy;
+	public var model:MyModel;
 			
 	override public function execute():void
 	{
-		proxy.updateData( event.myCustomEventPayload )
+		model.updateData( event.myCustomEventPayload )
 	}
 }
 </pre>
@@ -89,16 +89,16 @@ public class MyChainedCommand extends Command
 	public var event:MyCustomEvent;
 	
 	[Inject]
-	public var proxy:MyProxy;
+	public var model:MyModel;
 			
 	override public function execute():void
 	{
-		proxy.updateData( event.myCustomEventPayload )
+		model.updateData( event.myCustomEventPayload )
 		
 		//the UPDATED_WITH_NEW_STUFF event triggers a command and is also received by
 		//a mediator to update a View Component, but only if a response is requested
 		if(event.responseNeeded)
-		    dispatch( new MyCustomEvent( MyCustomEvent.UPDATED_WITH_NEW_STUFF, proxy.getCalculatedResponse() ) )
+		    dispatch( new MyCustomEvent( MyCustomEvent.UPDATED_WITH_NEW_STUFF, model.getCalculatedResponse() ) )
 	}
 }
 </pre>
@@ -107,15 +107,15 @@ Using this approach it is possible to chain as many Commands as needed together.
 
 h3. Decoupling Application Tiers
 
-Commands are a very useful mechanism for decoupling the various actors of an application. Because a Command is never instantiated or executed from a Mediator, Proxy or Service, these classes are never coupled to, or even aware of the existence of Commands.
+Commands are a very useful mechanism for decoupling the various actors of an application. Because a Command is never instantiated or executed from a Mediator, Model or Service, these classes are never coupled to, or even aware of the existence of Commands.
 
 To perform their duties, Commands may:
 
-* Map Mediators, Proxies, Services, or other Commands within their Context
+* Map Mediators, Models, Services, or other Commands within their Context
 * Dispatch Events to be received by Mediators or trigger other Commands
-* Be injected with Proxies, Services, and Mediators to perform work on directly
+* Be injected with Models, Services, and Mediators to perform work on directly
 
-Something to note is that it is not recommended to interact directly with Mediators in a Command. While it is possible, it will couple that Mediator to that Command. Since Mediators, unlike Services and Proxies, are able to receive system Events, the better practice is to simply dispatch an Event from the Command and listen for it on Mediators that need to respond to the Events.
+Something to note is that it is not recommended to interact directly with Mediators in a Command. While it is possible, it will couple that Mediator to that Command. Since Mediators, unlike Services and Models, are able to receive system Events, the better practice is to simply dispatch an Event from the Command and listen for it on Mediators that need to respond to the Events.
 
 h2. Mediators
 
@@ -201,7 +201,7 @@ This event can now be received by other Mediators or execute a command. The Medi
 
 h3. Listening for View Component Events
 
-A Mediator is responsible for listening to events dispatched by the view component being mediated. This can be a single component, such as a TextField or Button, or a complex hierarchy of nested components. When a view component event has been added to a mediator it will be handled by the class method designated to handle the event. As with framework events, the _addEventListenerTo_ convenience method is the prefferred syntax for adding event listeners to a mediator:
+A Mediator is responsible for listening to events dispatched by the view component being mediated. This can be a single component, such as a TextField or Button, or a complex hierarchy of nested components. When a view component event has been added to a mediator it will be handled by the class method designated to handle the event. As with framework events, the _addEventListenerTo_ convenience method is the preferred syntax for adding event listeners to a mediator:
 
 @addEventListenerTo(myMediatedViewComponent, SomeEvent.USER_DID_SOMETHING, handleUserDidSomethingEvent)@
 
@@ -212,15 +212,15 @@ In response to an event received from a view component, a mediator might:
 * perform work on the view component as required
 * send framework events to notify other actors that something has occurred
 
-h3. Accessing Proxies via a Mediator
+h3. Accessing Models via a Mediator
 
-It is possible to access a Proxy and/or Service directly from a Mediator. This practice is discourage, however, as it will tightly couple the Mediator to the Proxies and/or Services that it has direct access to. It is considered better practice to use framework events for communication between these tiers. 
+It is possible to access a Model and/or Service directly from a Mediator. This practice is discourage, however, as it will tightly couple the Mediator to the Models and/or Services that it has direct access to. It is considered better practice to use framework events for communication between these tiers. 
 
 h3. Accessing Other Mediators
 
-As with Services and Proxies, it is possible to inject and access other Mediators in a Mediator. Again, this practice is highly discourage as the tight coupling can easily be avoided by communication through framework events.
+As with Services and Models, it is possible to inject and access other Mediators in a Mediator. Again, this practice is highly discourage as the tight coupling can easily be avoided by communication through framework events.
 
-h2. Proxies
+h2. Models
 
 _coming soon_
 
