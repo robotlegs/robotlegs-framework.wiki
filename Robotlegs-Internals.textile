@@ -17,11 +17,11 @@ h3. Who Are You?
 
 h3. What Do You Need?
 
-To follow along, you'll need the Robotlegs v1.1.0 SWC:
+To follow along, you'll need the Robotlegs v1.1.0 (or above) SWC:
 
-http://github.com/robotlegs/robotlegs-framework/downloads
+"Robotlegs.org":http://www.robotlegs.org/
 
-Create a new project and add the SWC to your source path.
+Hit the fat download button, unpack the ZIP, and grab the SWC from the "bin" folder. Create a new project in your favourite IDE/editor and add the SWC to your source path.
 
 h3. What Are We Going To Do?
 
@@ -415,4 +415,16 @@ public class SomeMediator extends Mediator
 
 h4. The Context
 
-To Be Continued...
+The Context is a place to hang your hat. It's job is to construct and configure the framework apparatus (the IInjector, Command Map, Mediator Map etc), throw them into the DI container, and provide a convenient hook for application startup. You can read more about it here:
+
+"Best-Practices#thecontext":http://wiki.github.com/robotlegs/robotlegs-framework/best-practices#thecontext
+
+
+
+h2. Part V: Review
+
+Robotlegs is simply a set of utilities that communicate with a Dependency Injection container by way of an adapter.
+
+That's all I really wanted to say.
+
+The End.
