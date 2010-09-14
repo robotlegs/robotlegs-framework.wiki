@@ -12,7 +12,7 @@ h2. Table of Contents
 ## "Framework Events":#frameworkEvents
 # "Commands":#commands
 ## "Command Responsibilities":#commandResponsibilities
-## "Triggering Commands ":#triggeringCommands 
+## "Triggering Commands":#triggeringCommands 
 ## "Chaining Commands":#chainingCommands
 ## "Decoupling Application Tiers":#decouplingTiers
 # "Mediators":#mediators
