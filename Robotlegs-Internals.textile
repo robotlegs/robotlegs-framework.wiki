@@ -195,7 +195,7 @@ No metadata! And, the property is available immediately. Brilliant, except that 
 
 More info on Constructor vs Setter Injection:
 
-http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/
+"Constructor-Injection-Vs-Setter-Injection":http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/
 
 
 
@@ -388,7 +388,7 @@ h4. 6. The Mediator Map
 
 Mediators allow your view components to be completely framework/application-unaware. You can read more about them here:
 
-http://wiki.github.com/robotlegs/robotlegs-framework/best-practices#mediators
+"Best-Practices#mediators":http://wiki.github.com/robotlegs/robotlegs-framework/best-practices#mediators
 
 The Mediator Map listens to the DisplayObjectContainer. You map Mediator Classes to View Component Classes, and the Mediator Map constructs and registers Mediators when their corresponding View Components are added to the stage (anywhere inside the DisplayObjectContainer).
 
@@ -414,3 +414,5 @@ public class SomeMediator extends Mediator
 </pre>
 
 h4. The Context
+
+To Be Continued...
