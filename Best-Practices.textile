@@ -113,7 +113,7 @@ injector.mapValue(MyClass, myClassInstance);</pre>
 [Inject]
 public var myClassInstance:MyClass</pre>
 
-The instance of MyClass is create and is held waiting to be injected when requested. When it is requested, that instance is used to fill the injection request.
+The instance of MyClass is created and is held waiting to be injected when requested. When it is requested, that instance is used to fill the injection request.
 
 <pre>mapValue(whenAskedFor:Class, instantiateClass:Class, named:String = null)</pre>
 
