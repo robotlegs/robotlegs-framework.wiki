@@ -3,42 +3,42 @@ h2. Table of Contents
 # *"What is Robotlegs":#whatisrobotlegs*
 ## "Dependency Injection":#dependencyinjection
 ## "The Context":#thecontext
-# "MVC+S":#mvcs 
+# *"MVC+S":#mvcs *
 ## "Context":#context
 ## "Model & Models":#modelandmodels
 ## "View & Mediators":#viewandmediators
 ## "Controller & Commands":#controllersandcommands
 ## "Service & Services":#serviceandservices
 ## "Framework Events":#frameworkevents
-# *"Commands":#commands*
-## "Command Responsibilities":#commandresponsibilities
-## "Triggering Commands":#triggeringcommands 
-## "Chaining Commands":#chainingcommands
-## "Decoupling Application Tiers":#decouplingtiers
-# *"Mediators":#mediators*
-## "Mediator Responsibilities":#mediatorresponsibilities
-## "Mapping a Mediator":#mappingamediator
-## "Automatic Mediation of View Components":#automaticmediation
-## "Manually Mediation of View Components":#manualmediation
-## "Mapping the Main Application (_contextView_) Mediator":#mappingthecontextview
-## "Accessing a Mediator's View Component":#accessingmediatorviewcomponent 
-## "Adding Event Listeners to a Mediator":#addingeventlistenerstomediators 
-## "Listening for Framework Events":#mediatorslisteningfroframeworkevents 
-## "Dispatching Framework Events":#Mediatorsdispatchingframeworkevents 
-## "Listening for View Component Events":#mediatorslisteningforcomponentevents 
-## "Accessing Models and Services via a Mediator":#accessingmodelsandservicesfrommediators 
-## "Accessing Other Mediators":#accessingothermediatorsfromamediator 
-# *"Models":#models*
-## "Model Responsibilities":#modelresponsibilities 
-## "Mapping a Model":#mappingamodel 
-## "Dispatching Events from a Model":#dispatchingeventsfrommodel 
-## "Listening for Framework Events in a Model":#listeningforeventsinmodel 
-# *"Services":#services*
-## "Service Responsibilities":#serviceresponsibilities 
-## "Mapping a Service":#mappingservice 
-## "Listening for Framework Events in a Service":#servicelisteningforframeworkevents 
-## "Dispatching Framework Events":#servicedispatchingframeworkevents 
-# *"Unit Testing":#unittesting* 
+## *"Commands":#commands*
+### "Command Responsibilities":#commandresponsibilities
+### "Triggering Commands":#triggeringcommands 
+### "Chaining Commands":#chainingcommands
+### "Decoupling Application Tiers":#decouplingtiers
+## *"Mediators":#mediators*
+### "Mediator Responsibilities":#mediatorresponsibilities
+### "Mapping a Mediator":#mappingamediator
+### "Automatic Mediation of View Components":#automaticmediation
+### "Manually Mediation of View Components":#manualmediation
+### "Mapping the Main Application (_contextView_) Mediator":#mappingthecontextview
+### "Accessing a Mediator's View Component":#accessingmediatorviewcomponent 
+### "Adding Event Listeners to a Mediator":#addingeventlistenerstomediators 
+### "Listening for Framework Events":#mediatorslisteningfroframeworkevents 
+### "Dispatching Framework Events":#Mediatorsdispatchingframeworkevents 
+### "Listening for View Component Events":#mediatorslisteningforcomponentevents 
+### "Accessing Models and Services via a Mediator":#accessingmodelsandservicesfrommediators 
+### "Accessing Other Mediators":#accessingothermediatorsfromamediator 
+## *"Models":#models*
+### "Model Responsibilities":#modelresponsibilities 
+### "Mapping a Model":#mappingamodel 
+### "Dispatching Events from a Model":#dispatchingeventsfrommodel 
+### "Listening for Framework Events in a Model":#listeningforeventsinmodel 
+## *"Services":#services*
+### "Service Responsibilities":#serviceresponsibilities 
+### "Mapping a Service":#mappingservice 
+### "Listening for Framework Events in a Service":#servicelisteningforframeworkevents 
+### "Dispatching Framework Events":#servicedispatchingframeworkevents 
+## *"Unit Testing":#unittesting* 
 
 h2(#whatisrobotlegs). What is Robotlegs
 
@@ -60,9 +60,9 @@ h2(#thecontext). The Context
 
 At the heart of any Robotlegs implementation lies the Context. The Context, or Contexts as the case may be, provides the mechanism by which any given implementation's tiers will communicate. An application is by no means limited to a single Context, but for many use cases one Context is sufficient. With the ability to build modular applications on the Flash platform, you will see circumstances where multiple Contexts are necessary. The Context has three functions within an application: provide initialization, provide de-initialization, and provide the central event bus for communication.
 
-h2(#mvcs). MVC+S
+h2(#mvcs). MVC+S Reference Implementation
 
-Robotlegs is equipped with a recommended implementation. This implementation follows the classic meta-design pattern known as Model-View-Controller (MVC), with the addition of a forth actor called Service. These tiers, throughout this document, are referred to as the "Core actors," or simply "actors."
+Robotlegs is equipped with a reference implementation. This implementation follows the classic meta-design pattern known as Model-View-Controller (MVC), with the addition of a forth actor called Service. These tiers, throughout this document, are referred to as the "Core actors," or simply "actors."
 
 This standard, or default implementation is meant to serve as an example of suggested best practices. Robotlegs does not intend to tie you to this example in any way, but it is provided as a suggestion. You are free to develop your own implementation to suit your favored nomenclature and development needs. If this is something you pursue, please let us know about it, as we are always interested in new approaches and it can potentially be included in the Robotlegs repository as an alternate implementation.
 
