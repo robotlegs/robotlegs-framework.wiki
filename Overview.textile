@@ -26,7 +26,7 @@ h2. Terminology
 
 Robotlegs uses the same terminology as PureMVC for many of it's components and concepts, such as:
 
-Mediators, View Components, Proxies and Commands
+Mediators, View Components, Proxies and Commands.
 
 Collectively, these are referred to as Framework Actors or just actors.
 
@@ -49,7 +49,7 @@ Inside the startup() method you bind a couple of Commands to a startup event and
     	override public function startup():void
     	{
     		commandMap.mapEvent( StartupCommand, ContextEvent.STARTUP, ContextEvent, true );
-    		eventDispatcher.dispatchEvent( new ContextEvent( ContextEvent.STARTUP ) );
+    		dispatchEvent( new ContextEvent( ContextEvent.STARTUP ) );
     	}
     }
 </pre>
