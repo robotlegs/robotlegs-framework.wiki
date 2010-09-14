@@ -7,7 +7,7 @@ Next minor release
 * Mediator EventMap sugar: addViewListener, addContextListener
 ** See "Commit":http://github.com/robotlegs/robotlegs-framework/commit/3c426dc003b38d85cb46ca50e177008d4cce058d
 * Deprecate IContextProvider
-* Deprecate Mediator#get/setViewComponent
+* Deprecate Mediator#get/setViewComponent - in order to switch to getter/setter later
 * CommandMap#executeCommand
 ** See "Gist":https://gist.github.com/11597e33a30351a2e2ad
 * detain/releaseCommand, to enable Async Commands OR:
