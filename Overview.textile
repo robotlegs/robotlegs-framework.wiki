@@ -199,4 +199,4 @@ Services are like Proxies, but instead of managing Models, they manage access to
 
 h2. Now What?
 
-Head on over to the RobotLegs Collaborative [[FAQ]]
+Head on over to the RobotLegs Collaborative [[FAQ]], or check out the [[Collaboration Guide]].
