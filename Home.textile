@@ -12,14 +12,14 @@ h3. Getting Started:
 
 h3. Code:
 
-* "Robotlegs Library":http://github.com/darscan/robotlegs
+* "Robotlegs Library":http://github.com/robotlegs/robotlegs
 * "Robotlegs Demos":http://github.com/darscan/robotlegsdemos
-* "Robotlegs Unit Tests":http://github.com/darscan/robotlegstests
+* "Robotlegs Unit Tests":http://github.com/robotlegs/robotlegstests
 
 h3. Help, Support, Collaboration:
 
 * "Robotlegs AS3 Discussion Group":http://groups.google.com/group/robotlegs
-* "Robotlegs AS3 Issue Tracking":http://github.com/darscan/robotlegs/issues
+* "Robotlegs AS3 Issue Tracking":http://github.com/robotlegs/robotlegs/issues
 
 h3. Tutorials and such on the Interblogs:
 
