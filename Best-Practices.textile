@@ -1,12 +1,3 @@
-<script type="text/javascript" src="http://alexgorbatchev.com/pub/sh/current/scripts/shCore.js"></script>
-<script type="text/javascript" src="http://alexgorbatchev.com/pub/sh/current/scripts/shBrushAS3.js"></script>
-<link type="text/css" rel="stylesheet" href="http://alexgorbatchev.com/pub/sh/current/styles/shCore.css"/>
-<link type="text/css" rel="stylesheet" href="/js/styles/shThemeActionscript.css"/>
-<script type="text/javascript">
-	SyntaxHighlighter.config.clipboardSwf = 'http://alexgorbatchev.com/pub/sh/current/scripts/clipboard.swf';
-	SyntaxHighlighter.all();
-</script>
-
 h2. What is Robotlegs
 
 Robotlegs is a pure AS3 micro-architecture (framework) for developing Flash, Flex, and AIR applications. Robotlegs is narrowly focused on wiring application tiers together and providing a mechanism by which they communicate. Robotlegs seeks to speed up development while providing a time tested architectural solution to common development problems. The framework supplies a default implementation based on the Model-View-Controller meta-design pattern. Robotlegs is not interested in locking you into the framework, your classes are just that, your classes, and should be easily transferable to other frameworks should the need or desire to do so arise in the future.
@@ -140,13 +131,40 @@ A Mediator listens for Events on its View Component, and accesses data directly 
 
 h3. Mapping a Mediator
 
+A Mediator can be mapped in any class that has has the _mediatorMap_ instance available. This includes Mediators, Context, and Command classes.
+
+This is the syntax for mapping a mediator:
 <pre>
 mediatorMap.mapView( ViewClass, MediatorClass, autoCreate, autoRemove );
 </pre>
 
-h3. Accessing a Mediators View Component
+h3. Automatic Mediation of View Components
 
-When a View Component is added to the stage within a Context's contextView, it is by default mediated automatically based on configuration supplied to the MediatorMap when the mapping was made. In a basic mediator, the viewComponent property is injected with the component that is being mediated. In most cases, we want access to a strongly typed object to receive the benefits provided by using strongly typed objects.
+When a view component class is mapped for mediation, you can specify if you would like to have the Mediator for the class created automatically. When this option is _true_ the context will listen for the view component instance to dispatch its ADDED_TO_STAGE event. When this event is received, the view component will be automatically mediated and its mediator can begin to send and receive framework events.
+
+h3. Manually Mediation of View Components
+
+There are occasions where the automatic mediation of view components is not desired, or impossible. In these cases, it is possible to manually create the Mediator instance for a class:
+
+<pre>mediatorMap.createMediator(contextView);</pre>
+
+The above assumes that the view component was previously mapped to a mediator using the _mapView()_ method of the _mediatorMap_.
+
+h3. Mapping the Main Application (_contextView_) Mediator
+
+It is a common pattern to map the contextView to a mediator. This is a special situation, as the automatic mediation cannot be performed on the contextView, as it is already added to the stage and will no longer fire the appropriate events the _mediatorMap_ uses to provide this convenience. Typically, this mapping can be done inside the _startup()_ method of the Context that holds a reference to the _contextView_:
+
+<pre>override public function startup():void
+{
+	mediatorMap.mapView(MediateApplicationExample, AppMediator);
+	mediatorMap.createMediator(contextView);
+}</pre>
+
+The _contextView_ is now fully mediated and can send and receive framework events.
+
+h3. Accessing a Mediator's View Component
+
+When a View Component is added to the stage within a Context's contextView, it is by default mediated automatically based on configuration supplied to the MediatorMap when the mapping was made. In a basic mediator, the _viewComponent_ property is injected with the view component that is being mediated. A Mediator's _viewComponent_ property is of type Object. In most cases, we want access to a strongly typed object to receive the benefits provided by using strongly typed objects. To achieve this, we inject the typed instance of the view component that is being mediated:
 
 <pre>
 public class GalleryLabelMediator extends Mediator implements IMediator
@@ -184,6 +202,8 @@ public class GalleryLabelMediator extends Mediator implements IMediator
 }
 </pre>
 
+Following this approach we now have easy direct access to the public properties ad methods of the mediated view component.
+
 h3. Adding Event Listeners to a Mediator
 
 Event listeners are the eyes and ears of concrete Mediator classes. Since all communication within the framework is handles via native Flash events, event listeners will be placed on Mediators to respond to their interests. In addition to framework events, Mediators listen for events from the view components that they are actively mediating.
@@ -196,7 +216,7 @@ h3. Listening for Framework Events
 
 All of the actors in the framework carry an _eventDispatcher_ property that is injected into the class when it has been instantiated. The _eventDispatch_ is a Mediator's mechanism for sending and receiving framework events. 
 
-<pre>addEventListenerTo(eventDispatcher, SomeEvent.IT_IS_IMPORTANT, handleFrameworkEvent)</pre>
+@addEventListenerTo(eventDispatcher, SomeEvent.IT_IS_IMPORTANT, handleFrameworkEvent)@
 
 Using this syntax, a Mediator is now listening for _SomeEvent.IT_IS_IMPORTANT_ which will be handled by a class method called _handleFrameworkEvent_
 
@@ -204,7 +224,7 @@ h3. Dispatching Framework Events
 
 An equally important duty of a Mediator is sending out events to the framework that other actors might be interested in. These events are generally sent in response to some interaction with the mediated view component by the user of the application. Again, a convenience method is supplied to reduce some of the typing necessary to dispatch an event to the framework
 
-<pre>dispatch(new SomeEvent(SomeEvent.YOU_WILL_WANT_THIS, myViewComponent.someData))</pre>
+@dispatch(new SomeEvent(SomeEvent.YOU_WILL_WANT_THIS, myViewComponent.someData))@
 
 This event can now be received by other Mediators or execute a command. The Mediator that dispatched the event is not concerned with how other actors within the application will respond to the event, it is simply broadcasting the message that something has occurred. A mediator may also listen for the events that it dispatches, and respond to them accordingly.
 
@@ -212,7 +232,7 @@ h3. Listening for View Component Events
 
 A Mediator is responsible for listening to events dispatched by the view component being mediated. This can be a single component, such as a TextField or Button, or a complex hierarchy of nested components. When a view component event has been added to a mediator it will be handled by the class method designated to handle the event. As with framework events, the _addEventListenerTo_ convenience method is the preferred syntax for adding event listeners to a mediator:
 
-<pre>addEventListenerTo(myMediatedViewComponent, SomeEvent.USER_DID_SOMETHING, handleUserDidSomethingEvent)</pre>
+@addEventListenerTo(myMediatedViewComponent, SomeEvent.USER_DID_SOMETHING, handleUserDidSomethingEvent)@
 
 In response to an event received from a view component, a mediator might:
 
@@ -231,11 +251,95 @@ As with Services and Models, it is possible to inject and access other Mediators
 
 h2. Models
 
-_coming soon_
+The Model class is used to to manage access to an application's data model. A Model provides an API that is used by other framework actors to access, manipulate, and update application data. This data includes, but is not limited to, native data types such as Strings, Arrays, or ArrayCollection as well as domain specific Objects or collections of these.
+
+h3. Model Responsibilities
+
+Concrete Model classes encapsulate and provide an API for the application data model. The Model class, as extended for application specific usage, is the gatekeeper for your applications data. Other actors in the application makes requests for data through the API provided by the Model. As data is updated through the Model, the Model is equipped to broadcast events to the framework informing other actors of changes to the data model so they may adjust their state accordingly. 
+
+In addition to controlling access to the data model, the Model is routinely used to perform operations on the data to keep the data in a valid state. This includes performing calculations on the data, or other areas of domain specific logic. This responsibility of the Model is extremely important. The Model is the tier of any given application with the highest potential for portability. By placing domain logic on the Model, future implementations of the model will not have to repeat this same logic as they would if it was placed in the View or Controller tiers.
+
+As an example, your Model class might perform a sales tax calculation on the shopping cart data that it is string. A Command will access this method, and the final calculation will be dispatched as an event that a Mediator is listening for. The mediator will then update its view component with the updated value. In the first iteration of the application it was a typical Flex application. This calculation could have easily been performed on a Mediator, or event the view itself. The second iteration of the application is a mobile Flash application that requires an entirely new view form factor. Since this logic is contained in the Model, it can be reused for both form factors with entirely different views.
+
+h3. Mapping a Model
+
+There are several methods available on the injector for mapping your Model classes for injection into your framework actors. In addition, these methods can be used for injection virtually ANY class into your classes.
+
+To map an existing instance for injection that will be treated as a singleton, use the following syntax:
+<pre>injector.mapValue(MyModelClass, myModelClassInstance)</pre>
+
+To map a new instance of a class for each injection, use the following syntax:
+<pre>injector.mapClass(MyModelClass, MyModelClass)</pre>
+Additionally, this can be used to map interfaces for injection, with a concrete class that implements the interface being injected:
+<pre>injector.mapClass(IMyModelClass, MyModelClass)</pre>
+
+To map a singleton instance of an interface or class, use the following syntax:
+<pre>injector.mapSingleton(MyModelClass, MyModelClass)</pre>
+
+It is important to note that when referring to a singleton above, it is not a Singleton. It is not enforced outside of the Context as a Singleton. The injector simply insures that one, and only one, instance of the class will be injected. This is vital for Model classes that are handling your application data model.
+
+h3. Dispatching Events from a Model
+
+The Model class provides a convenience method _dispatchEvent_ for sending framework events:
+
+<pre>dispatchEvent( new ImportantDataEvent(ImportantDataEvent.IMPORTANT_DATA_UPDATED))</pre>
+
+Events can be dispatched for any number of reasons, including but not limited to:
+
+* Data has been initialized ad is ready for other actors to use
+* Some piece of data has been added to the Model
+* Data has been removed from the Model
+* Data has changed or updated
+* State has been changed related to the data
+
+h3. Listening for Framework Events in a Model
+
+While this is technically possible it is *highly discouraged*. Don't do it. Just for the sake of clarity. *Don't do it*. If you do, don't say you weren't warned.
 
 h2. Services
 
-_coming soon_
+Services are utilized to access resources outside of the scope of the application. This is including, but certainly not limited to:
+
+* web services
+* file system
+* data bases
+* RESTful APIs
+* other Flash application via localConnection
+
+Services encapsulate this interaction with external entities, and manage the results, faults, and other events that result from this interaction.
+
+You might notice that the Service and Model base classes are very similar. In fact, you might notice that outside of the class name, they are exactly the same. Why have two classes then? Model and Service classes have entirely different responsibilities within an application. The concrete implementations of these classes will not be similar. Without this separation, you will generally find external service access being performed on Model classes. This creates Models that have the multiple duty of accessing external data, parsing results, handling faults, managing application data state, providing an API for data, providing an API for the service, etc. Separating these tiers helps to alleviate this problem.
+
+h3. Responsibilities of Services
+
+A Service class provides your application with an API for interacting with an external service. A service class will contact the external service ad manage the response that it receives. Services are typically stateless entities. They do not store the data that is returned from an external service, but instead send framework events so that response data and faults can be managed by the appropriate framework actors.
+
+h3. Mapping a Service
+
+There are several methods available on the injector for mapping your Service classes for injection into your framework actors. In addition, these methods can be used for injection virtually ANY class into your classes.
+
+To map an existing instance for injection that will be treated as a singleton, use the following syntax:
+<pre>injector.mapValue(MyServiceClass, myServiceClassInstance)</pre>
+
+To map a new instance of a class for each injection, use the following syntax:
+<pre>injector.mapClass(MyServiceClass, MyServiceClass)</pre>
+Additionally, this can be used to map interfaces for injection, with a concrete class that implements the interface being injected:
+<pre>injector.mapClass(IMyServiceClass, MyServiceClass)</pre>
+
+To map a singleton instance of an interface or class, use the following syntax:
+<pre>injector.mapSingleton(MyServiceClass, MyServiceClass)</pre>
+
+It is important to note that when referring to a singleton above, it is not a Singleton. It is not enforced outside of the Context as a Singleton. The injector simply insures that one, and only one, instance of the class will be injected.
+
+h3. Listening for Framework Events in a Service
+
+While this is technically possible it is *highly discouraged*. Don't do it. Just for the sake of clarity. *Don't do it*. If you do, don't say you weren't warned.
+
+h3. Dispatching Framework Events
+
+The Service class provides a convenience method _dispatchEvent_ for sending framework events:
+
+<pre>dispatchEvent( new ImportantServiceEvent(ImportantServiceEvent.IMPORTANT_SERVICE_EVENT))</pre>
 
 h2. Unit Testing
 
