@@ -1,6 +1,6 @@
 h2. Table of Contents
 
-# "What is Robotlegs":#whatisrobotlegs
+# *"What is Robotlegs":#whatisrobotlegs*
 ## "Dependency Injection":#dependencyinjection
 ## "The Context":#thecontext
 ## "MVC+S":#mvcs 
