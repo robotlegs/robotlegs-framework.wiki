@@ -14,8 +14,8 @@ Go [[Home]], check out the [[Overview]], download "RobotLegsLib.swc":http://clou
 
 h2. I want to collaborate, but I'm new to Git & GitHub. What should I do?
 
-You should have a look through the [[Collaboration Guide]].
+You should have a look through the RobotLegs [[Collaboration Guide]].
 
 h2. Where can I go to ask the humans some questions about RobotLegs (and make outrageous suggestions regarding the codebase)?
 
-You can send electronic mail to the "Robotlegs Discussion Group":http://groups.google.com/group/robotlegs
+You can send electronic mail to the "RobotLegs Discussion Group":http://groups.google.com/group/robotlegs
