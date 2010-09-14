@@ -22,7 +22,7 @@ Include the SWC in your build path.
 
 _*please note* Robotlegs is currently not compatible with projects compiled with the Flash IDE. This is due to a limitation with the IDE, as it will not recognize custom metadata tags._
 
-_*Important note*_: It’s possible to use metadata in Flash CS3/4/5. Check the “Export SWC” option in the “Publish Settings” dialog. See this * "Robotlegs.org"http://www.patrickmowrer.com/2010/03/03/compiling-custom-as3-metadata-flash-professional for details.
+_*Important note*_: It’s possible to use metadata in Flash CS3/4/5. Check the “Export SWC” option in the “Publish Settings” dialog. See this  "Blog Post":http://www.patrickmowrer.com/2010/03/03/compiling-custom-as3-metadata-flash-professional for details.
 
 h2. Terminology
 
