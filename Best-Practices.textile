@@ -4,10 +4,10 @@ h2. Table of Contents
 # *"What is Robotlegs":#whatisrobotlegs*
 ## "Dependency Injection":#dependencyinjection
 ### "Using Injectors":#usingtheinjectors
-###"Injection Syntax for the SwiftSuspenders Adapter":#injectionsyntax
-###"Injection Mapping with the Injector Class":#mappingwithinjector
-###"Injection Mapping with the MediatorMap Class":#mappingwithmediatormap
-###"Injection Mapping with the CommandMap Class":#mappingwithcommandmap
+### "Injection Syntax for the SwiftSuspenders Adapter":#injectionsyntax
+### "Injection Mapping with the Injector Class":#mappingwithinjector
+### "Injection Mapping with the MediatorMap Class":#mappingwithmediatormap
+### "Injection Mapping with the CommandMap Class":#mappingwithcommandmap
 ## "The Context":#thecontext
 # *"MVC+S Reference Implementation":#mvcs*
 ## "Context":#context
@@ -533,7 +533,6 @@ The Service class provides a convenience method _dispatchEvent_ for sending fram
 h2(#unittesting). Unit Testing
 
 _coming soon_
-
 
 
 
