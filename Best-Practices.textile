@@ -575,6 +575,24 @@ Events can be dispatched for any number of reasons, including but not limited to
 * Data has changed or updated
 * State has been changed related to the data
 
+The event dispatched above could be caught by a Mediator as follows:
+
+<pre>
+override public function onRegister():void
+{
+	eventMap.mapListener(eventDispatcher, ImportantDataEvent.IMPORTANT_DATA_UPDATED, handleImportantDataEvent, ImportantDataEvent);
+}
+</pre>
+
+Or, it could trigger a bound Command, mapped in the context (or elsewhere) as follows:
+
+<pre>
+override public function startup():void
+{
+	commandMap.mapEvent(ImportantDataEvent.IMPORTANT_DATA_UPDATED, SomeCommand, ImportantDataEvent);
+}
+</pre>
+
 h3(#listeningforeventsinmodel). Listening for Framework Events in a Model
 
 While this is technically possible it is *highly discouraged*. Don't do it. Just for the sake of clarity: *Don't do it*. If you do, don't say you weren't warned.
