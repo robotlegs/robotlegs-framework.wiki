@@ -2,6 +2,7 @@ h2. Table of Contents
 
 # *"What is Robotlegs":#whatisrobotlegs*
 ## "Dependency Injection":#dependencyinjection
+### "Using Injectors":#usingtheinjectors
 ## "The Context":#thecontext
 # *"MVC+S Reference Implementation":#mvcs*
 ## "Context":#context
@@ -55,6 +56,10 @@ Robotlegs revolves around the "Dependency Injection":http://www.insideria.com/20
 bq. At the simplest, Dependency Injection is that act of supplying objects with their instance variables or properties. When you pass a variable to the constructor of a class, you are using Dependency Injection. When you set a property on a class, you are using Dependency Injection. If you aren't coding your AS3 in a strictly procedural or linear fashion, the odds are that you are making use of Dependency Injection right now.
 
 Robotlegs uses automated, metadata based Dependency Injection. This is provided as a convenience for the developer and has the advantage of greatly reducing the amount of code needed to wire together an application and provide classes with their necessary dependencies. While it is fully possible to supply these dependencies to your classes manually, allowing the framework to perform these duties reduces the chances for error and generally speeds up the coding process.
+
+h3(#usingtheinjectors). Using Injectors
+
+[_coming soon_]
 
 h2(#thecontext). The Context
 
@@ -297,6 +302,8 @@ As with Services and Models, it is possible to inject and access other Mediators
 
 h2(#models). Models
 
+[_this section is nowhere near complete_]
+
 The Model class is used to manage access to an application's data model. A Model provides an API that is used by other framework actors to access, manipulate, and update application data. This data includes, but is not limited to, native data types such as native data types such as String, Array, or ArrayCollection as well as domain specific Objects or collections of these.
 
 h3(#modelresponsibilities). Model Responsibilities
@@ -343,6 +350,8 @@ h3(#listeningforeventsinmodel). Listening for Framework Events in a Model
 While this is technically possible it is *highly discouraged*. Don't do it. Just for the sake of clarity. *Don't do it*. If you do, don't say you weren't warned.
 
 h2(#services). Services
+
+[_this section is nowhere near complete_]
 
 Services are utilized to access resources outside of the scope of the application. This is including, but certainly not limited to:
 
