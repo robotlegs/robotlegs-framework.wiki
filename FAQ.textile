@@ -20,6 +20,6 @@ h2. Where can I go to ask the humans some questions about RobotLegs (and make ou
 
 You can send electronic mail to the "RobotLegs Discussion Group":http://groups.google.com/group/robotlegs
 
-h3. I'm making a demo! How should I name my GitHub repository?
+h2. I'm making a demo! How should I name my GitHub repository?
 
 Have a look in the RobotLegs [[Collaboration Guide]].
