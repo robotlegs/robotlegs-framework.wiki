@@ -9,8 +9,7 @@ Grab the latest SWC file here:
 
 **Flex/FlashBuilder:**
 
-Drop the following SWC file into your "libs" folder:
-* RobotLegsLib.swc
+Drop RobotLegsLib.swc into your "libs" folder.
 
 If you are building a plain ActionScript project you might need to create the "libs" folder manually:
 
@@ -19,7 +18,7 @@ Right click the project, open "properties", "Flex Build Path", "Library path", "
 
 **Other IDEs or Editors:**
 
-Include the necessary SWC file in your build path.
+Include RobotLegsLib.swc in your build path.
 
 h2. Terminology
 
@@ -27,7 +26,7 @@ Robotlegs uses the same terminology as PureMVC for many of it's components and c
 
 Mediators, View Components, Proxies and Commands
 
-Collectively, these are referred to as Framework Actors.
+Collectively, these are referred to as Framework Actors or just actors.
 
 h2. Usage
 
