@@ -12,6 +12,7 @@ Next minor release
 ** See "Gist":https://gist.github.com/11597e33a30351a2e2ad
 * detain/releaseCommand, OR:
 * register/removeCommand - this might be confusing for switchers, but is consistent with MediatorMap.
+* CommandMap.unmapEvents()
 
 h2. Robotlegs v2.0.0
 
