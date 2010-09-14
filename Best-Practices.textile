@@ -82,7 +82,7 @@ h3. Chaining Commands
 
 It is also possible to chain commands:
 
-<pre>
+<pre lang="actionscript">
 public class MyChainedCommand extends Command
 {
 	[Inject]
