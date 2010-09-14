@@ -62,7 +62,7 @@ Robotlegs is equipped with a recommended implementation. This implementation fol
 
 This standard, or default implementation is meant to serve as an example of suggested best practices. Robotlegs does not intend to tie you to this example in any way, but it is provided as a suggestion. You are free to develop your own implementation to suit your favored nomenclature and development needs. If this is something you pursue, please let us know about it, as we are always interested in new approaches and it can potentially be included in the Robotlegs repository as an alternate implementation.
 
-h3(#context). Context
+h4(#context). Context
 
 Like all Robotlegs implementations the MVC+S implementation is centered around on or more Contexts. The context provides a central event bus and takes care of startup and shutdown of the Context.
 
