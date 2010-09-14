@@ -1,7 +1,7 @@
-h3. I want to help document, how can I add to this FAQ?
+h3. I want to help document, can I add to this FAQ?
 
-You can add a question and answer below. It's really that simple!
+Yes, that'd be great. If we switch to another format we'll bring this stuff with us.
 
 h3. What if it's not a question, but just a cool tip?
 
-Then file it under [[tips]].
+You could file it under [[tips]]. Over to you.
