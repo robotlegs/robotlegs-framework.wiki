@@ -77,9 +77,9 @@ SwiftSuspenders supports three types of dependency injection.
 For the purposes of tis document, we are going to examine Property injection, and how this is used within Robotlegs. There are two options for injecting properties into your class. You can use unnamed, or named injection:
 
 <pre>[Inject]
-public var myDependency:Depedency; //unnamed injection
+public var myDependency:Depedency; //unnamed injection</pre>
 
-[Inject(name="myNamedDependency")]
+<pre>[Inject(name="myNamedDependency")]
 public var myNamedDependency:NamedDepedency; //named injection</pre>
 
 Injection mappings are supplied to Robotlegs in three places. The MediatorMap, the CommandMap, and through the Injector directly. Both the MediatorMap and the CommandMap are making use of the Injector as well, but they are doing additional work required by these tiers. As the names imply, MediatorMap is used for mapping Mediators, CommandMap is used for mapping Commands, and anything else that needs to be injected (including but not limited to Models) is mapped directly with the Injector.
@@ -96,10 +96,10 @@ mapValue is used to map a specific instance of an object to an injector. When as
 
 <pre>//someplace in your application where mapping/configuration occurs
 var myClassInstance:MyClass = new MyClass();
-mapValue(MyClass, myClassInstance);
+mapValue(MyClass, myClassInstance);</pre>
 
 
-//in the class to receive injections
+<pre>//in the class to receive injections
 [Inject]
 public var myClassInstance:MyClass</pre>
 
@@ -110,15 +110,15 @@ The instance of MyClass is create and is held waiting to be injected when reques
 mapClass provides a unique instance of the mapped class for each injection request.
 
 <pre>//someplace in your application where mapping/configuration occurs
-mapValue(MyClass, MyClass);
+mapValue(MyClass, MyClass);</pre>
 
 
-//in the first class to receive injections
+<pre>//in the first class to receive injections
 [Inject]
 public var myClassInstance:MyClass</pre>
 
 
-//in the second class to receive injections
+<pre>//in the second class to receive injections
 [Inject]
 public var myClassInstance:MyClass</pre>
 
@@ -129,15 +129,15 @@ Each of the injections above will provide a _unique_ instance of MyClass to fulf
 mapSingleton provides a single instance of the requested class for every injection. Providing a single instance of a class across all injections ensures that you maintain a consistent state and don't create unnecessary instances of the injected class. This is a managed single instance, enforced by the framewok, and not a Singleton enforced within the class itself. 
 
 <pre>//someplace in your application where mapping/configuration occurs
-mapSingleton(MyClass);
+mapSingleton(MyClass);</pre>
 
 
-//in the first class to receive injections
+<pre>//in the first class to receive injections
 [Inject]
 public var myClassInstance:MyClass</pre>
 
 
-//in the second class to receive injections
+<pre>//in the second class to receive injections
 [Inject]
 public var myClassInstance:MyClass</pre>
 
@@ -148,14 +148,14 @@ In the above example, both injections requests will be filled with the same inst
 mapSingletonOf is much like mapSingleton in functionality. It is useful for mapping abstract classes and interfaces, where mapSingleton is for mapping concrete class implementations.
 
 <pre>//someplace in your application where mapping/configuration occurs
-mapSingletonOg(IMyClass, MyClass); //MyClass implements IMyClass
---
-//in the first class to receive injections
+mapSingletonOg(IMyClass, MyClass); //MyClass implements IMyClass</pre>
+
+<pre>//in the first class to receive injections
 [Inject]
 public var myClassInstance:IMyClass</pre>
 
 
-//in the second class to receive injections
+<pre>//in the second class to receive injections
 [Inject]
 public var myClassInstance:IMyClass</pre>
 
@@ -170,10 +170,10 @@ The MediatorMap class implements IMediatorMap, which provides two methods for ma
 mapView accepts a view class, MyAwesomeWidget, or a fully qualified class name for a view, _com.me.app.view.components::MyAwesomeWidget_ as the first parameter. The second parameter is the Mediator class that will mediate the view component. The two additional parameters autoCreate and autoRemove are boolean switches that provide convenient automatic mediator management.
 
 <pre>//someplace in your application where mapping/configuration occurs
-mapView(MyAwesomeWidget, MyAwesomeWidgetMediator); 
+mapView(MyAwesomeWidget, MyAwesomeWidgetMediator); </pre>
 
 
-//somewhere inside of the contextView's display list
+<pre>//somewhere inside of the contextView's display list
 var myAwesomeWidget:MyAwesomeWidget = new MyAwesomeWidget();
 this.addChild(myAwesomeWidget); //the ADDED_TO_STAGE event is dispatched, which triggers the view component to be mediated</pre>
 
@@ -194,10 +194,10 @@ You will provide the commandMap with a class to execute, the type of event that 
 The strongly typed event class optional parameter is used as extra protection against the Flash platforms "magic string" event type system. This will prevent any conflict between events that might have the same String type, but are actually types of different event classes.
 
 <pre>//someplace in your application where mapping/configuration occurs
-mapEvent(MyCoolCommand, MyAppDataEvent.DATA_WAS_RECEIVED, MyAppDataEvent); 
+mapEvent(MyCoolCommand, MyAppDataEvent.DATA_WAS_RECEIVED, MyAppDataEvent); </pre>
 
 
-//in another framework actor an event is dispatched
+<pre>//in another framework actor an event is dispatched
 //this triggers the mapped command which is subsequently executed
 dispatchEvent(new MyAppDataEvent(MyAppDataEvent.DATA_WAS_RECEIVED, someTypedPayload))</pre>
 
