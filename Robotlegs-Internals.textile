@@ -1,47 +1,382 @@
-Robotlegs is powered by three things: Dependency Injection, Events, and the Flash Display List.
+h1. Robotlegs Internals
 
-The current implementation is extremely lightweight: approx 9 kB.
 
-h2. Firstly, Some Context
 
-Central to Robotlegs is the concept of a Context. A Context represents an entire application or a single sub-system [1].
 
-A Robotlegs Context has only a few moving parts:
+h3. What Is This?
 
-# An Event Dispatcher
-# A Command Map
-# A Display Object Container (known as the "Context View")
-# A Mediator Map
-# An Injector
+This document explains the mechanics of the Robotlegs framework. I'm going to avoid the theory (design) and focus purely on how Robotlegs fits together.
 
-Let's have a look at each of those parts in turn. They are all very simple.
+h3. Who Are You?
 
-h3. 1. The Event Dispatcher
+1. You're a Flash/Flex developer who's interested in Robotlegs.
 
-The Event Dispatcher is just a normal Flash EventDispatcher. It's also the key to all the communication that happens within a Context.
+2. You understand the mechanics of AS3: classes, instances, inheritance, polymorphism, composition, primitives, references, garbage collection and interfaces.
 
-h3. 2. The Command Map
+3. You are familiar with the design aspects of programming: coupling, cohesion, architecture and design.
+
+h3. What Do You Need?
+
+To follow along, you'll need the Robotlegs v1.1.0 SWC:
+
+http://github.com/robotlegs/robotlegs-framework/downloads
+
+Create a new project and add the SWC to your source path.
+
+h3. What Are We Going To Do?
+
+We're going to talk about dependency injection, look at some code, design a little application framework. That kind of thing.
+
+
+
+
+
+
+
+
+h2. Part I: Dependency Configuration
+
+You know the Factory pattern? A DI container is just a factory. You tell it how you'd like your objects to be constructed, and it constructs them for you. 
+
+h3. "When I ask for a Sprite, give me one. Many thanks, bev."
+
+<pre>
+// Create a DI container
+var injector:IInjector = new SwiftSuspendersInjector();
+
+// Map as Singleton
+injector.mapSingleton(Sprite);
+
+// Pull some instances out of the container
+var spr1:Sprite = injector.getInstance(Sprite);
+var spr2:Sprite = injector.getInstance(Sprite);
+
+// Compare them
+trace('identical=' + (spr1 == spr2));
+</pre>
+
+h3. "When I ask for a Sprite, give me a Sprite. A new one, every time."
+
+<pre>
+// Map as Class
+injector.mapClass(Sprite, Sprite);
+
+var spr3:Sprite = injector.getInstance(Sprite);
+var spr4:Sprite = injector.getInstance(Sprite);
+
+trace('identical=' + (spr3 == spr4));
+</pre>
+
+h3. "When I ask for a Sprite, give me this one."
+
+<pre>
+var spr5:Sprite = new Sprite();
+
+// Map as Value
+injector.mapValue(Sprite, spr5);
+
+var spr6:Sprite = injector.getInstance(Sprite);
+var spr7:Sprite = injector.getInstance(Sprite);
+
+trace('identical=' + (spr5 == spr6 && spr6 == spr7 && spr7 == spr5));
+</pre>
+
+h3. "When I ask for a DisplayObject, give me a MovieClip. The same one, every time."
+
+<pre>
+// Map Singleton Of
+injector.mapSingletonOf(DisplayObject, MovieClip);
+
+var obj1:DisplayObject = injector.getInstance(DisplayObject);
+var obj2:DisplayObject = injector.getInstance(DisplayObject);
+
+trace('isMovieClip=' + (obj1 is MovieClip));
+</pre>
+
+I said I wouldn't talk about design, but I must point out that the IInjector interface is a little on the ugly side - there are nicer ways to configure these kinds of rules. But there's a practical reason for it's bland style: it's an adapter.
+
+Consider it the smallest set of features that any good DI solution should provide.
+
+Robotlegs talks to your DI container through this interface, but that doesn't mean that *you* have to.
+
+h3. "When I ask for a Treat, I'd like some Hot Chocolate and a Back Rub."
+
+<pre>
+// ?
+</pre>
+
+h3. "That wasn't even dependency injection."
+
+No, it wasn't. You're not really supposed to use it directly. For configuration, sure, but not in your application code. Dependency Injection is where objects are *provided* with their dependencies, not where they *ask* for them.
+
+h3. "This is all very long winded, you suck."
+
+As I said, I'm going to avoid delving into theory/design and just focus on the mechanics for now. The examples above show how dependencies are configured and resolved using the IInjector adapter; things get more interesting when we need to construct complex object graphs with nested dependencies.
+
+
+
+
+
+h2. Part II: Declaring Dependencies
+
+You can mark public properties and methods with the [Inject] annotation, like this:
+
+<pre>
+public class Bev implements IChauffeur
+{
+	[Inject]
+	public var vehicle:IVehicle;
+	
+	public function Bev()
+	{
+	}
+	
+	public function drive():void
+	{
+		trace('Bev::drive');
+		vehicle.drive();
+	}
+}
+</pre>
+
+When the DI container is asked to construct a Bev it will do so. But it will also see the [Inject] metadata and perform injection into the new instance. This is called "property" or "setter" injection.
+
+It's worth noting that the 'vehicle' property will be null inside the constructor. The property can only be set after the instance has been constructed. Chicken and Egg.
+
+Also, any property or method marked for injection *must* be public - the properties get injected from the outside, the injector must be able to write to them.
+
+h3. "How do I know when all dependencies have been injected?"
+
+You can annotate a public method with [PostConstruct] like so:
+
+<pre>
+public class Bev implements IChauffeur
+{
+	[Inject]
+	public var vehicle:IVehicle;
+
+	[PostConstruct]
+	public function drive():void
+	{
+		trace('Bev::drive');
+		vehicle.drive();
+	}
+}
+</pre>
+
+The annotated method will be called after all dependencies have been satisfied.
+
+h3. "What about constructor injection?"
+
+Yes, you can do that. In which case:
+
+<pre>
+public class Bob implements IChauffeur
+{
+	private var vehicle:IVehicle;
+	
+	public function Bob(vehicle:IVehicle)
+	{
+		this.vehicle = vehicle;
+	}
+	
+	public function drive():void
+	{
+		trace('Bob::drive');
+		vehicle.drive();
+	}
+}
+</pre>
+
+No metadata! And, the property is available immediately. Brilliant, except that there is a bug in most versions of the Flash Player that throws a spanner in the works. The constructor argument information that we need is not available until after at least one instance of that class has been constructed. This means that the DI container has to create a dummy, throw-away instance whenever it encounters such a class for the first time. It's not a big deal, but it's something to be aware of - especially if your constructors perform actual work.
+
+More info on Constructor vs Setter Injection:
+
+http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/
+
+
+
+
+
+
+h2. Part III: Dependency Resolution
+
+Let's have a look at everything we've discussed so far. We need a chauffeur to drive us somewhere. The chauffeur needs a vehicle, and the vehicle needs an engine.
+
+<pre>
+public interface IChauffeur
+{
+	function drive():void;
+}
+
+public class Bev implements IChauffeur
+{
+	[Inject]
+	public var vehicle:IVehicle;
+	
+	public function drive():void
+	{
+		trace('Bev::drive');
+		vehicle.drive();
+	}
+
+public interface IVehicle
+{
+	function drive():void;
+}
+
+public class MazdaRX8 implements IVehicle
+{
+	[Inject]
+	public var engine:IEngine;
+	
+	public function drive():void
+	{
+		trace('MazdaRX8::drive');
+		engine.start();
+	}
+}
+
+public interface IEngine
+{
+	function start():void;
+}
+
+public class WankelEngine implements IEngine
+{
+	public function start():void
+	{
+		trace('WankelEngine::start');
+	}
+}
+</pre>
+
+Here's how we might wire all that up:
+
+<pre>
+// Create a DI container
+var injector:IInjector = new SwiftSuspendersInjector();
+
+// Beverly will be your chauffeur this evening
+injector.mapSingletonOf(IChauffeur, Bev);
+
+// If anybody needs a vehicle we will give them a new MazdaRX8
+injector.mapClass(IVehicle, MazdaRX8);
+
+// If anything needs an engine we will hand out a new Wankel Engine
+injector.mapClass(IEngine, WankelEngine);
+
+// Note: nothing has been created yet. Let's do that now:
+var chauffeur:IChauffeur = injector.getInstance(IChauffeur);
+
+// Take me to the pictures
+chauffeur.drive();
+</pre>
+
+
+
+
+
+h2. Part IV: Building A Framework Around A Container
+
+Now that we've seen how dependency injection works, and how to configure and declare dependencies, let's look at how we might build an application framework using a DI container.
+
+h4. 1. An Event Dispatcher
+
+We want our objects to communicate, so let's throw an Event Dispatcher into a container:
+
+<pre>
+injector.mapValue(IEventDispatcher, new EventDispatcher());
+</pre>
+
+h4. 2. The Injector
+
+We also want the injector itself to be available anywhere in our application:
+
+<pre>
+injector.mapValue(IInjector, injector);
+</pre>
+
+h4. 3. A Display Object Container
+
+And, we'd like to have a reference to the root display node for our application:
+
+<pre>
+injector.mapValue(DisplayObjectContainer, view);
+</pre>
+
+That's actually all we need to build a pretty decent framework. We have a communication bus, a way to configure and resolve dependencies, and a place to throw our view components.
+
+h3. Robotlegs MVCS
+
+The Robotlegs MVCS framework is put together in much the same way. We throw some things into a container:
+
+1. IEventDispatcher
+2. IInjector
+3. DisplayObjectContainer
+4. IReflector
+5. ICommandMap
+6. IMediatorMap
+
+We've talked about the first three already. What about the others?
+
+h4. 4. The Reflector
+
+In the same way that Robotlegs outsources dependency injection to a container by using the IInjector adapter, class inspection is done through the IReflector adapter.
+
+h4. 5. The Command Map
 
 The Command Map listens to the Event Dispatcher. You map Commands to Events, and the Command Map constructs and executes Commands when those Events are dispatched on the Event Dispatcher.
 
-h3. 3. The Context View
+The default implementation is pretty simple. It depends on: IEventDispatcher, IInjector and IReflector. An Event to Command mapping is done like this:
 
-When a Context is constructed it requires that you pass it a reference to a Display Object Container. From that moment onwards the Context becomes responsible for managing things inside that container.
+<pre>
+commandMap.mapEvent(SomeEvent.EVENT, SomeCommand);
+</pre>
 
-h3. 4. The Mediator Map
+When SomeEvent.EVENT is fired on the IEventDispatcher an instance of SomeCommand is instantiated, injected into, and executed(). Here's where that happens in the CommandMap:
 
-The Mediator Map listens to the Context View. You map Mediator Classes to View Component Classes, and the Mediator Map constructs and registers Mediators when their corresponding View Components are added anywhere inside the Context View.
+<pre>
+public function execute(commandClass:Class, payload:Object = null, payloadClass:Class = null, named:String = ''):void
+{
+	verifyCommandClass(commandClass);
 
-h3. 5. The Injector
+	if (payload != null || payloadClass != null)
+	{
+		payloadClass ||= reflector.getClass(payload);
+		injector.mapValue(payloadClass, payload, named);
+	}
 
-The Injector is responsible for managing Dependency Injection within a Context. You set up some rules, and the Injector takes care of injecting properties into your objects. The Injector is also used by the CommandMap and MediatorMap to satisfy the dependencies of automatically created Commands and Mediators.
+	var command:Object = injector.instantiate(commandClass);
 
-That's pretty much all there is to a Context. Lets move on to Actors.
+	if (payload !== null || payloadClass != null)
+		injector.unmap(payloadClass, named);
 
-h2. Actors
+	command.execute();
+}
+</pre>
 
-...
+Here's where RL makes use of the IInjector adapter. A payload class is temporarily mapped - in the case of an event-triggered-command, the payload will be the event that triggered the command. A command instance is then pulled from the container, having it's dependencies satisfied on the way. How might such a command look?
 
-h2. The Footnotes
+<pre>
+public class SomeCommand
+{
+	[Inject]
+	public var event:SomeEvent;
 
-fn1. Often, what seems like a stand-alone application at first, can actually be viewed as a subsystem of a larger application or system. You should be able to load two instances of the same application into a virtual machine without any unintentional cross-talk between those applications. Systems built on the Singleton anti-pattern, or those that employ many Static variables or methods, have little hope of achieving this goal.
+	public function execute():void
+	{
+		trace(event);
+	}
+}
+</pre>
+
+Notice that nobody is holding on to the freshly constructed command instance - it will be free for garbage collection as soon as execute has finished... executing.
+
+h4. 6. The Mediator Map
+
+What is a mediator?
+
+The Mediator Map listens to the DisplayObjectContainer. You map Mediator Classes to View Component Classes, and the Mediator Map constructs and registers Mediators when their corresponding View Components are added to the stage, anywhere inside the DisplayObjectContainer.
+
+[To Be Continued...]
