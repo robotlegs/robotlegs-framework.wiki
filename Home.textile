@@ -2,10 +2,6 @@ h2. Robotlegs: A pure AS3 micro-architecture for Flash and Flex
 
 Robotlegs is a lightweight AS3 MVCS Micro-Architecture inspired by PureMVC. Robotlegs was created to provide a small, loosly coupled application framework that is easy to test. Where other frameworks are plagued with coupling and Singletons, Robotlegs has none. Bolier plate? Robotlegs avoids it. It is the framework you’ve been looking for.
 
-h3. Fictitiously Assembled Questions
-
-* [[FAQ]]
-
 h3. Getting Started:
 
 * [[Overview]] (needs to be improved).
@@ -23,6 +19,10 @@ h3. Help, Support, Collaboration
 * "Robotlegs Wiki":http://wiki.github.com/robotlegs/robotlegs-framework/faq
 * "Robotlegs Discussion Group":http://groups.google.com/group/robotlegs
 * "Robotlegs Issue Tracking":http://github.com/robotlegs/robotlegs-framework/issues
+
+h3. Fictitiously Assembled Questions
+
+* [[FAQ]]
 
 h3. Tutorials and such on the Interblogs:
 
