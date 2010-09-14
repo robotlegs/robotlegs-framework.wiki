@@ -4,35 +4,35 @@ The current implementation is extremely lightweight: under 9 kb.
 
 h2. Firstly, Some Context
 
-Central to Robotlegs is the concept of a Context. A Context represents an entire application or a single subsystem [1].
+Central to Robotlegs is the concept of a Context. A Context represents an entire application or a single sub-system [1].
 
 A Robotlegs Context has only a few moving parts:
 
-* An Event Dispatcher
-* A Command Map
-* A Display Object Container (known as the "Context View")
-* A Mediator Map
-* An Injector
+# An Event Dispatcher
+# A Command Map
+# A Display Object Container (known as the "Context View")
+# A Mediator Map
+# An Injector
 
 Let's have a look at each of those parts in turn. They are all very simple.
 
-h3. The Event Dispatcher
+h3. 1. The Event Dispatcher
 
 The Event Dispatcher is just a normal Flash EventDispatcher. It's also the key to all the communication that happens within a Context.
 
-h3. The Command Map
+h3. 2. The Command Map
 
 The Command Map listens to the Event Dispatcher. You map Commands to Events, and the Command Map constructs and executes Commands when those Events are dispatched on the Event Dispatcher.
 
-h3. The Context View
+h3. 3. The Context View
 
 When a Context is constructed it requires that you pass it a reference to a Display Object Container. From that moment onwards the Context becomes responsible for managing things inside that container.
 
-h3. The Mediator Map
+h3. 4. The Mediator Map
 
 The Mediator Map listens to the Context View. You map Mediator Classes to View Component Classes, and the Mediator Map constructs and registers Mediators when their corresponding View Components are added anywhere inside the Context View.
 
-h3. The Injector
+h3. 5. The Injector
 
 The Injector is responsible for managing Dependency Injection within a Context. You set up some rules, and the Injector takes care of injecting properties into your objects. The Injector is also used by the CommandMap and MediatorMap to satisfy the dependencies of automatically created Commands and Mediators.
 
