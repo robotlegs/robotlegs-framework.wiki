@@ -185,9 +185,7 @@ h3(#mappingamediator). Mapping a Mediator
 A Mediator can be mapped in any class that has has the _mediatorMap_ instance available. This includes the Mediator, Context, and Command classes.
 
 This is the syntax for mapping a mediator:
-<pre>
-mediatorMap.mapView( ViewClass, MediatorClass, autoCreate, autoRemove );
-</pre>
+<pre>mediatorMap.mapView( ViewClass, MediatorClass, autoCreate, autoRemove );</pre>
 
 h3(#automaticmediation). Automatic Mediation of View Components
 
@@ -217,8 +215,7 @@ h3(#accessingmediatorviewcomponent). Accessing a Mediator's View Component
 
 When a View Component is added to the stage within a Context's contextView, it is by default mediated automatically based on configuration supplied to the MediatorMap when the mapping was made. In a basic mediator, the _viewComponent_ property is injected with the view component that is being mediated. A Mediator's _viewComponent_ property is of type Object. In most cases, we want access to a strongly typed object to receive the benefits provided by using strongly typed objects. To achieve this, we inject the typed instance of the view component that is being mediated:
 
-<pre>
-public class GalleryLabelMediator extends Mediator implements IMediator
+<pre>public class GalleryLabelMediator extends Mediator implements IMediator
 {
 	[Inject]
 	public var myCustomComponent:MyCustomComponent;
@@ -250,8 +247,7 @@ public class GalleryLabelMediator extends Mediator implements IMediator
 		//relaying the event to the framework
 		dispatch(event)
 	}
-}
-</pre>
+}</pre>
 
 Following this approach we now have easy direct access to the public properties and methods of the mediated view component.
 
@@ -347,7 +343,7 @@ Events can be dispatched for any number of reasons, including but not limited to
 
 h3(#listeningforeventsinmodel). Listening for Framework Events in a Model
 
-While this is technically possible it is *highly discouraged*. Don't do it. Just for the sake of clarity. *Don't do it*. If you do, don't say you weren't warned.
+While this is technically possible it is *highly discouraged*. Don't do it. Just for the sake of clarity: *Don't do it*. If you do, don't say you weren't warned.
 
 h2(#services). Services
 
@@ -388,7 +384,7 @@ It is important to note that when referring to a singleton above, it is not a Si
 
 h3(#servicelisteningforframeworkevents). Listening for Framework Events in a Service
 
-While this is technically possible it is *highly discouraged*. Don't do it. Just for the sake of clarity. *Don't do it*. If you do, don't say you weren't warned.
+While this is technically possible it is *highly discouraged*. Don't do it. Just for the sake of clarity: *Don't do it*. If you do, don't say you weren't warned.
 
 h3(#servicedispatchingframeworkevents). Dispatching Framework Events
 
