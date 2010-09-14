@@ -8,9 +8,9 @@ Create a free "GitHub account":http://github.com/plans and then read through som
 
 h2. Help write documentation
 
-We're starting off with a Collaborative RobotLegs [[FAQ]]. If your English is a little shaky, you can fork the "framework":http://github.com/robotlegs/robotlegs-framework and edit your own Wiki. Then just send a message to the "discussion group":http://groups.google.com/group/robotlegs or to the "RobotLegs GitHub User":http://github.com/robotlegs/
+We're starting off with a Collaborative Robotlegs [[FAQ]]. If your English is a little shaky, you can fork the "framework":http://github.com/robotlegs/robotlegs-framework and edit your own Wiki. Then just send a message to the "discussion group":http://groups.google.com/group/robotlegs or to the "Robotlegs GitHub User":http://github.com/robotlegs/
 
-h2. Help build the static RobotLegs Website
+h2. Help build the static Robotlegs Website
 
 You can fork this repository: "robotlegs/robotlegs.github.com":http://github.com/robotlegs/robotlegs.github.com
 
