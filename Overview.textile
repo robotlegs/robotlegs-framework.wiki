@@ -56,13 +56,15 @@ Inside the startup() method you bind a couple of Commands to a startup event and
     }
 </pre>
 
+NOTE: The 3rd and 4th arguments to the commandMap.mapEvent() method are optional.
+
 Instantiate the Context and pass it a reference to your view. For a Flex application it might look like this:
 
 <pre>
     <mx:Application xmlns:mx="http://www.adobe.com/2006/mxml" preinitialize="onPreInitialize()">
     	<mx:Script>
     		<![CDATA[
-    			import net.boyblack.robotlegs.demos.helloflex.HelloFlexContext;
+    			import org.robotlegs.demos.helloflex.HelloFlexContext;
     			
     			private var context:HelloFlexContext;
     			
@@ -81,7 +83,7 @@ If you are building a plain ActionScript application, your main Sprite (entry po
     package
     {
     	import flash.display.Sprite;
-    	import net.boyblack.robotlegs.demos.hello.HelloContext;
+    	import org.robotlegs.demos.helloflash.HelloContext;
       
     	public class HelloActionScript extends Sprite
     	{
@@ -185,7 +187,11 @@ NOTE: addEventListenerTo() is a convenience method. It keeps track of any listen
 
 **Proxies**
 
-Proxies are much like Mediators, but instead of wrapping View Components, they manage access to data (or Models).
+Proxies are much like Mediators, but instead of wrapping View Components, they manage access to data (or Models). To configure a Proxy for use in a context, you simply create an injection rule like this:
+
+<pre>injector.mapSingleton(MyProxy)</pre>
+
+You can do that in a Command, or in the Context's startup() method.
 
 **Services**
 
