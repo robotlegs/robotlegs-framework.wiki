@@ -12,15 +12,15 @@ h3. Getting Started:
 
 h3. Code
 
-* "Robotlegs Library":http://github.com/robotlegs/robotlegs
-* "Robotlegs Unit Tests":http://github.com/robotlegs/robotlegstests
+* "Robotlegs Library":http://github.com/robotlegs/robotlegs-framework
+* "Robotlegs Unit Tests":http://github.com/robotlegs/robotlegs-tests
 * "Robotlegs Demos and Utilities":http://github.com/robotlegs
 
 h3. Help, Support, Collaboration
 
-* "Robotlegs Wiki":http://wiki.github.com/robotlegs/robotlegs
+* "Robotlegs Wiki":http://wiki.github.com/robotlegs/robotlegs-framework/faq
 * "Robotlegs Discussion Group":http://groups.google.com/group/robotlegs
-* "Robotlegs Issue Tracking":http://github.com/robotlegs/robotlegs/issues
+* "Robotlegs Issue Tracking":http://github.com/robotlegs/robotlegs-framework/issues
 
 h3. Tutorials and such on the Interblogs:
 
