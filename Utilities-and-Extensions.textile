@@ -1,10 +1,9 @@
-
 h2. "SignalsCommandMap":http://github.com/joelhooks/signals-extensions-CommandSignal
 author(s): Joel Hooks and Robert Penner
 
-"tutorial link":http://joelhooks.com/2010/02/14/robotlegs-as3-signals-and-the-signalcommandmap-example/
-
 SignalsCommandMap is a bridge between AS3-Signals and Robotlegs to allow for the execution of commands.
+
+"tutorial link":http://joelhooks.com/2010/02/14/robotlegs-as3-signals-and-the-signalcommandmap-example/
 
 h2. "Modular":http://github.com/Stray/robotlegs-utilities-Modular [1]
 author(s): Stray and Joel Hooks
