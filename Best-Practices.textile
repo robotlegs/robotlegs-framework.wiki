@@ -28,12 +28,12 @@ h2. Table of Contents
 ## "Listening for View Component Events":#mediatorslisteningforcomponentevents 
 ## "Accessing Models and Services via a Mediator":#accessingmodelsandservicesfrommediators 
 ## "Accessing Other Mediators":#accessingothermediatorsfromamediator 
-# *"Models":#models *
+# *"Models":#models*
 ## "Model Responsibilities":#modelresponsibilities 
 ## "Mapping a Model":#mappingamodel 
 ## "Dispatching Events from a Model":#dispatchingeventsfrommodel 
 ## "Listening for Framework Events in a Model":#listeningforeventsinmodel 
-# *"Services":#services *
+# *"Services":#services*
 ## "Responsibilities of Services":#serviceresponsibilities 
 ## "Mapping a Service":#mappingservice 
 ## "Listening for Framework Events in a Service":#servicelisteningforframeworkevents 
