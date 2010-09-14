@@ -10,12 +10,12 @@ h2. Table of Contents
 ## "Controller & Commands":#controllersandcommands
 ## "Service & Services":#serviceandservices
 ## "Framework Events":#frameworkevents
-# "Commands":#commands
+# *"Commands":#commands*
 ## "Command Responsibilities":#commandresponsibilities
 ## "Triggering Commands":#triggeringcommands 
 ## "Chaining Commands":#chainingcommands
 ## "Decoupling Application Tiers":#decouplingtiers
-# "Mediators":#mediators
+# *"Mediators":#mediators*
 ## "Mediator Responsibilities":#mediatorresponsibilities
 ## "Mapping a Mediator":#mappingamediator
 ## "Automatic Mediation of View Components":#automaticmediation
@@ -28,17 +28,17 @@ h2. Table of Contents
 ## "Listening for View Component Events":#mediatorslisteningforcomponentevents 
 ## "Accessing Models and Services via a Mediator":#accessingmodelsandservicesfrommediators 
 ## "Accessing Other Mediators":#accessingothermediatorsfromamediator 
-# "Models":#models 
+# *"Models":#models *
 ## "Model Responsibilities":#modelresponsibilities 
 ## "Mapping a Model":#mappingamodel 
 ## "Dispatching Events from a Model":#dispatchingeventsfrommodel 
 ## "Listening for Framework Events in a Model":#listeningforeventsinmodel 
-# "Services":#services 
+# *"Services":#services *
 ## "Responsibilities of Services":#serviceresponsibilities 
 ## "Mapping a Service":#mappingservice 
 ## "Listening for Framework Events in a Service":#servicelisteningforframeworkevents 
 ## "Dispatching Framework Events":#servicedispatchingframeworkevents 
-# "Unit Testing":#unittesting 
+# *"Unit Testing":#unittesting* 
 
 h2(#whatisrobotlegs). What is Robotlegs
 
