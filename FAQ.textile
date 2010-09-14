@@ -12,6 +12,10 @@ h2. But there's nothing here yet. What should I do?
 
 Go [[Home]], check out the [[Overview]], build an app, and then come back and add an [[FAQ]] or a [[Cool Tip]].
 
-h2. Where can I go to ask the humans some questions along the way (and make outrageous suggestions regarding the codebase)?
+h2. Where can I go to ask the humans some questions about RobotLegs (and make outrageous suggestions regarding the codebase)?
 
 You can send electronic mail to the "Robotlegs Discussion Group":http://groups.google.com/group/robotlegs
+
+h2. How can I help build the static RobotLegs Website?
+
+You can fork this repository: "robotlegs.github.com":http://github.com/robotlegs/robotlegs.github.com
