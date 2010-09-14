@@ -196,3 +196,7 @@ You can do that in a Command, or in the Context's startup() method.
 **Services**
 
 Services are like Proxies, but instead of managing Models, they manage access to remote services.
+
+h2. Now What?
+
+Head on over to the RobotLegs Collaborative [[FAQ]]
