@@ -1,0 +1,16 @@
+
+h2. "SignalsCommandMap":http://github.com/joelhooks/signals-extensions-CommandSignal
+author(s): Joel Hooks and Robert Penner
+
+"tutorial link":http://joelhooks.com/2010/02/14/robotlegs-as3-signals-and-the-signalcommandmap-example/
+
+SignalsCommandMap is a bridge between AS3-Signals and Robotlegs to allow for the execution of commands.
+
+h2. "Modular":http://github.com/Stray/robotlegs-utilities-Modular [1]
+author(s): Stray and Joel Hooks
+
+A small utility to facilitate communication between multiple Robotlegs Contexts.
+
+"tutorial link":http://joelhooks.com/2010/05/02/modular-robotlegs/
+
+fn1{font-size:8pt;}. There are two forks of this library which may lead to some confusion. Stray is the original author and Joel updated the library for Robotlegs 1.1's addition of Context children. There are API differences between the two and they may or may not be reconciled.
