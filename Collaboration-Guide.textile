@@ -1,0 +1,19 @@
+h2. New to Git & GitHub?
+
+Create a free "GitHub account":http://github.com/plans and then read through some of this stuff:
+
+* "GitHub Guides":http://github.com/guides
+* "Git Cheat Sheet":http://cheat.errtheblog.com/s/git
+* "Git Ready - learn git one commit at a time":http://www.gitready.com/
+
+h2. Help write documentation
+
+We're starting off with a Collaborative RobotLegs [[FAQ]].
+
+h2. Help build the static RobotLegs Website?
+
+You can fork this repository: "robotlegs.github.com":http://github.com/robotlegs/robotlegs.github.com
+
+h2. Help improve the framework?
+
+You can fork this repository: "robotlegs-framework":http://github.com/robotlegs/robotlegs-framework
