@@ -5,11 +5,11 @@ Robotlegs is a lightweight AS3 MVCS Micro-Architecture.
 h2. Download & Install
 
 Grab the latest SWC file here:
-* "RobotLegsLib.swc":http://cloud.github.com/downloads/robotlegs/robotlegs-framework/RobotLegsLib.swc
+* "Robotlegs.org":http://www.robotlegs.org/
 
 **Flex/FlashBuilder:**
 
-Drop RobotLegsLib.swc into your "libs" folder.
+Drop the Robotlegs Framework SWC into your "libs" folder.
 
 If you are building a plain ActionScript project you might need to create the "libs" folder manually:
 
@@ -18,7 +18,7 @@ Right click the project, open "properties", "Flex Build Path", "Library path", "
 
 **Other IDEs or Editors:**
 
-Include RobotLegsLib.swc in your build path.
+Include the SWC in your build path.
 
 _*please note* Robotlegs is currently not compatible with projects compiled with the Flash IDE. This is due to a limitation with the IDE, as it will not recognize custom metadata tags._
 
@@ -55,20 +55,12 @@ Inside the startup() method you bind a couple of Commands to a startup event and
 Instantiate the Context and pass it a reference to your view. For a Flex application it might look like this:
 
 <pre>
-    <mx:Application xmlns:mx="http://www.adobe.com/2006/mxml" preinitialize="onPreInitialize()">
-    	<mx:Script>
-    		<![CDATA[
-    			import org.robotlegs.demos.helloflex.HelloFlexContext;
-    			
-    			private var context:HelloFlexContext;
-    			
-    			private function onPreInitialize():void
-    			{
-    				context = new HelloFlexContext( this );
-    			}
-    		]]>
-    	</mx:Script>
-    </mx:Application>
+  <?xml version="1.0" encoding="utf-8"?>
+  <mx:Application xmlns:mx="http://www.adobe.com/2006/mxml" xmlns:helloflex="org.robotlegs.demos.helloflex.*">
+
+    <helloflex:HelloFlexContext contextView="{this}" />
+
+  </mx:Application>
 </pre>
 
 If you are building a plain ActionScript application, your main Sprite (entry point) might look like this:
