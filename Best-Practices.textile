@@ -92,7 +92,7 @@ Below are the four mapping methods that are provided with classes that implement
 
 <pre>mapValue(whenAskedFor:Class, useValue:Object, named:String = null)</pre>
 
-mapValue is used to map a specific instance of an object to an injector. When asked for a specific class, use this specific instance of the class for injection.
+*mapValue* is used to map a specific instance of an object to an injector. When asked for a specific class, use this specific instance of the class for injection.
 
 <pre>//someplace in your application where mapping/configuration occurs
 var myClassInstance:MyClass = new MyClass();
@@ -107,7 +107,7 @@ The instance of MyClass is create and is held waiting to be injected when reques
 
 <pre>mapClass(whenAskedFor:Class, instantiateClass:Class, named:String = null)</pre>
 
-mapClass provides a unique instance of the mapped class for each injection request.
+*mapClass* provides a unique instance of the mapped class for each injection request.
 
 <pre>//someplace in your application where mapping/configuration occurs
 mapValue(MyClass, MyClass);</pre>
@@ -126,7 +126,7 @@ Each of the injections above will provide a _unique_ instance of MyClass to fulf
 
 <pre>mapSingleton(whenAskedFor:Class, named:String = null)</pre>
 
-mapSingleton provides a single instance of the requested class for every injection. Providing a single instance of a class across all injections ensures that you maintain a consistent state and don't create unnecessary instances of the injected class. This is a managed single instance, enforced by the framewok, and not a Singleton enforced within the class itself. 
+*mapSingleton* provides a single instance of the requested class for every injection. Providing a single instance of a class across all injections ensures that you maintain a consistent state and don't create unnecessary instances of the injected class. This is a managed single instance, enforced by the framewok, and not a Singleton enforced within the class itself. 
 
 <pre>//someplace in your application where mapping/configuration occurs
 mapSingleton(MyClass);</pre>
@@ -145,7 +145,7 @@ In the above example, both injections requests will be filled with the same inst
 
 <pre>mapSingletonOf(whenAskedFor:Class, useSingletonOf:Class, named:String = null)</pre>
 
-mapSingletonOf is much like mapSingleton in functionality. It is useful for mapping abstract classes and interfaces, where mapSingleton is for mapping concrete class implementations.
+*mapSingletonOf* is much like mapSingleton in functionality. It is useful for mapping abstract classes and interfaces, where mapSingleton is for mapping concrete class implementations.
 
 <pre>//someplace in your application where mapping/configuration occurs
 mapSingletonOg(IMyClass, MyClass); //MyClass implements IMyClass</pre>
@@ -167,7 +167,7 @@ The MediatorMap class implements IMediatorMap, which provides two methods for ma
 
 <pre>mapView(viewClassOrName:*, mediatorClass:Class, autoCreate:Boolean = true, autoRemove:Boolean = true)</pre>
 
-mapView accepts a view class, MyAwesomeWidget, or a fully qualified class name for a view, _com.me.app.view.components::MyAwesomeWidget_ as the first parameter. The second parameter is the Mediator class that will mediate the view component. The two additional parameters autoCreate and autoRemove are boolean switches that provide convenient automatic mediator management.
+*mapView* accepts a view class, MyAwesomeWidget, or a fully qualified class name for a view, _com.me.app.view.components::MyAwesomeWidget_ as the first parameter. The second parameter is the Mediator class that will mediate the view component. The two additional parameters autoCreate and autoRemove are boolean switches that provide convenient automatic mediator management.
 
 <pre>//someplace in your application where mapping/configuration occurs
 mapView(MyAwesomeWidget, MyAwesomeWidgetMediator); </pre>
