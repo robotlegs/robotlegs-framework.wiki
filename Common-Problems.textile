@@ -71,3 +71,7 @@ Instead of using property/setter injection you can use constructor injection, si
 h3. Problem: Event Dispatch Doesn't Work As Expected
 
 Make sure to override the *clone()* method of your custom event class. Events can not be re-dispatched without doing so - even non-bubbling events. It is considered best practice when creating custom events to override clone().
+
+h3. Other Problems
+
+Please visit "knowledge.robotlegs.org":http://knowledge.robotlegs.org/
