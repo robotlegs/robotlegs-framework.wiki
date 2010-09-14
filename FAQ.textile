@@ -20,9 +20,9 @@ h2. How can I help build the static RobotLegs Website?
 
 You can fork this repository: "robotlegs.github.com":http://github.com/robotlegs/robotlegs.github.com
 
-h2. I want to collaborate, but I'm new to Git and GitHub. What should I do?
+h2. I want to collaborate, but I'm new to Git & GitHub. What should I do?
 
-You should create a GitHub account and then read through this stuff:
+You should create a "GitHub account":http://github.com/plans and then read through this stuff:
 
 * "GitHub Guides":http://github.com/guides
 * "Git Cheat Sheet":http://cheat.errtheblog.com/s/git
