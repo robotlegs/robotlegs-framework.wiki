@@ -20,6 +20,8 @@ Right click the project, open "properties", "Flex Build Path", "Library path", "
 
 Include RobotLegsLib.swc in your build path.
 
+_*please note* Robotlegs is currently not compatible with projects compiled with the Flash IDE. This is due to a limitation with the IDE, as it will not recognize custom metadata tags._
+
 h2. Terminology
 
 Robotlegs uses the same terminology as PureMVC for many of it's components and concepts, such as:
