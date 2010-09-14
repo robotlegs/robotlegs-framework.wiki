@@ -2,7 +2,8 @@ h2. New to Git & GitHub?
 
 Create a free "GitHub account":http://github.com/plans and then read through some of this stuff:
 
-* "GitHub Guides":http://github.com/guides
+* "Learn Git":http://learn.github.com/
+* "GitHub Help Site":http://help.github.com/
 * "Git Cheat Sheet":http://cheat.errtheblog.com/s/git
 * "Git Ready - learn git one commit at a time":http://www.gitready.com/
 
