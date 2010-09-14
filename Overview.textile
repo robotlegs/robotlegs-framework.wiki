@@ -46,10 +46,6 @@ Inside the startup() method you bind a couple of Commands to a startup event and
     	
     	override public function startup():void
     	{
-    		commandMap.mapEvent( PrepModelCommand, ContextEvent.STARTUP, ContextEvent, true );
-    		commandMap.mapEvent( PrepControllerCommand, ContextEvent.STARTUP, ContextEvent, true );
-    		commandMap.mapEvent( PrepServicesCommand, ContextEvent.STARTUP, ContextEvent, true );
-    		commandMap.mapEvent( PrepViewCommand, ContextEvent.STARTUP, ContextEvent, true );
     		commandMap.mapEvent( StartupCommand, ContextEvent.STARTUP, ContextEvent, true );
     		eventDispatcher.dispatchEvent( new ContextEvent( ContextEvent.STARTUP ) );
     	}
@@ -159,17 +155,11 @@ A Mediator might look something like this:
     	override public function onRegister():void
     	{
     		// View Listeners
-    		addEventListenerTo( helloForm, HelloFormEvent.FORM_SUBMITTED, onFormSubmitted );
+    		helloForm.addEventListener( HelloFormEvent.FORM_SUBMITTED, onFormSubmitted );
     		// Context Listeners
-    		addEventListenerTo( eventDispatcher, MessageProxyEvent.MESSAGE_ADDED, whenMessageAdded );
+    		eventDispatcher.addEventListener( MessageProxyEvent.MESSAGE_ADDED, whenMessageAdded );
     	}
       
-    	override public function onRemove():void
-    	{
-    		// Do some custom cleanup here if you really have to
-    		// Note: Listeners registered through addEventListenerTo() will have been cleared already
-    	}
-
     	private function onFormSubmitted( e:HelloFormEvent ):void
     	{
     		messageProxy.addMessage( helloForm.getMessage() );
@@ -188,8 +178,6 @@ The Mediator above has two dependencies:
 * The MessageProxy
 
 It listens to events from the view, invokes methods on the MessageProxy's API, and listens to the Context's event bus for MessageProxyEvent events.
-
-NOTE: addEventListenerTo() is a convenience method. It keeps track of any listeners registered and removes them when the Mediator is removed.
 
 **Proxies**
 
