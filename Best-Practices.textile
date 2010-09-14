@@ -86,7 +86,7 @@ Injection mappings are supplied to Robotlegs in three places. The MediatorMap, t
 
 h4(#mappingwithinjector). Injection Mapping with the Injector Class
 
-The adapters for concrete Injector classes conform to the Injector interface. This interface provides a consistent API for injection, irrespective of the dependency injection solution provided. This document focuses on SwiftSuspenders, but this syntax is true for any Injector that conforms to the IInjector interface.
+The adapters for concrete Injector classes conform to the IInjector interface. This interface provides a consistent API for injection, irrespective of the dependency injection solution provided. This document focuses on SwiftSuspenders, but this syntax is true for any Injector that conforms to the IInjector interface.
 
 Below are the four mapping methods that are provided with classes that implement IInjector:
 
