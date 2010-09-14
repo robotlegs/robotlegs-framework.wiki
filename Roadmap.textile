@@ -7,8 +7,11 @@ Next minor release
 * Mediator EventMap sugar: addViewListener, addContextListener
 ** See "Commit":http://github.com/robotlegs/robotlegs-framework/commit/3c426dc003b38d85cb46ca50e177008d4cce058d
 * Deprecate IContextProvider
-* CommandMap.executeCommand
+* Deprecate Mediator#get/setViewComponent
+* CommandMap#executeCommand
 ** See "Gist":https://gist.github.com/11597e33a30351a2e2ad
+* detain/releaseCommand, OR:
+* register/removeCommand - this might be confusing for switchers, but is consistent with MediatorMap.
 
 h2. Robotlegs v2.0.0
 
@@ -16,7 +19,7 @@ Next major release
 
 * Remove IContextProvider
 * Better (composable) Context
-* Mediator#getViewComponent to #get viewComponent, and likewise for set
+* Mediator#get/setViewComponent to #get/set viewComponent
 * Remove IEventDispatcher dependency from EventMap
 
 h2. Wishlist / Under Consideration
