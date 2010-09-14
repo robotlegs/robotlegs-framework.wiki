@@ -7,7 +7,7 @@ Robotlegs helps you design loosely-coupled components that are easy to test, hel
 h2. Installation
 
 Grab the latest SWC file from this page:
-* "Robotlegs Downloads":http://github.com/darscan/robotlegs/downloads
+* "Robotlegs Downloads":http://github.com/robotlegs/robotlegs/downloads
 
 **Flex/FlashBuilder:**
 
@@ -208,14 +208,14 @@ h3. Overview
 
 h3. Code
 
-* "Robotlegs Library":http://github.com/darscan/robotlegs
+* "Robotlegs Library":http://github.com/robotlegs/robotlegs
 * "Robotlegs Demos":http://github.com/darscan/robotlegsdemos
-* "Robotlegs Unit Tests":http://github.com/darscan/robotlegstests
+* "Robotlegs Unit Tests":http://github.com/robotlegs/robotlegstests
 
 h3. Help, Support, Collaboration
 
 * "Robotlegs Discussion Group":http://groups.google.com/group/robotlegs
-* "Robotlegs Issue Tracking":http://github.com/darscan/robotlegs/issues
+* "Robotlegs Issue Tracking":http://github.com/robotlegs/robotlegs/issues
 
 h3. Tutorials and such on the Interblogs
 
