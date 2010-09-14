@@ -164,6 +164,12 @@ A Mediator might look something like this:
     		addEventListenerTo( eventDispatcher, MessageProxyEvent.MESSAGE_ADDED, whenMessageAdded );
     	}
       
+    	override public function onRemove():void
+    	{
+    		// Do some custom cleanup here if you really have to
+    		// Note: Listeners registered through addEventListenerTo() will have been cleared already
+    	}
+
     	private function onFormSubmitted( e:HelloFormEvent ):void
     	{
     		messageProxy.addMessage( helloForm.getMessage() );
@@ -189,13 +195,15 @@ NOTE: addEventListenerTo() is a convenience method. It keeps track of any listen
 
 Proxies are much like Mediators, but instead of wrapping View Components, they manage access to data (or Models). To configure a Proxy for use in a context, you simply create an injection rule like this:
 
-<pre>injector.mapSingleton(MyProxy)</pre>
+<pre>injector.mapSingleton( SomeProxy )</pre>
 
-You can do that in a Command, or in the Context's startup() method.
+You can do that in a Command, or simply in the Context's startup() method.
 
 **Services**
 
 Services are like Proxies, but instead of managing Models, they manage access to remote services.
+
+<pre>injector.mapSingletonOf( ISomeService, SomeXmlService )</pre>
 
 h2. Now What?
 
