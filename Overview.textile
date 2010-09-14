@@ -5,7 +5,7 @@ Robotlegs is a lightweight AS3 MVCS Micro-Architecture inspired by PureMVC. Robo
 h2. Installation
 
 Grab the latest SWC file from this page:
-* "Robotlegs Downloads":http://github.com/robotlegs/robotlegs/downloads
+* "Robotlegs Downloads":http://github.com/robotlegs/robotlegs-framework/downloads
 
 **Flex/FlashBuilder:**
 
