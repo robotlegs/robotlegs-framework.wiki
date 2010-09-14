@@ -1,4 +1,4 @@
-h1. Robotlegs AS3
+h1. RobotLegs AS3
 
 h2. I want to help write documentation, can I add to this FAQ?
 
