@@ -2,8 +2,12 @@ h1. Robotlegs AS3
 
 h3. I want to help document, can I add to this FAQ?
 
-Yes, that would be awesome of you. If we switch to another format we'll bring this stuff with us.
+Yes, that would be awesome of you. If we switch to another format we'll bring this stuff with us. It'll be great.
 
 h3. What if it's not a question, but just a cool tip?
 
 Well, you could file it under [[Cool Tips]]. Lol.
+
+h3. But there's nothing here yet. What should I do?
+
+Go [[Home]], check out the [[Overview]], build an app, and then come back and add an [[FAQ]] or a [[Cool Tip]].
