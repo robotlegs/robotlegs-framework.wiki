@@ -19,7 +19,7 @@ h3. What Do You Need?
 
 To follow along, you'll need the Robotlegs v1.1.0 SWC:
 
-http://github.com/robotlegs/robotlegs-framework/downloads
+"http://github.com/robotlegs/robotlegs-framework/downloads":http://github.com/robotlegs/robotlegs-framework/downloads
 
 Create a new project and add the SWC to your source path.
 
@@ -192,7 +192,7 @@ No metadata! And, the property is available immediately. Brilliant, except that 
 
 More info on Constructor vs Setter Injection:
 
-http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/
+"http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/":http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/
 
 
 
