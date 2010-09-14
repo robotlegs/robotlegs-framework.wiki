@@ -1,4 +1,4 @@
-<div align="center">!=http://joelhooks.com/wp-content/uploads/2009/07/robotlegssketchsmall.gif!<p><strong>Documentation for Robotlegs v1.1.2</strong></p></div>
+<div align="center">!=http://joelhooks.com/wp-content/uploads/2009/07/robotlegssketchsmall.gif!<p><strong>Documentation for Robotlegs v1.1.2</strong></p><p>don't get caught up in the *supposed to* of this Best Practices. They are meant to be a simple guide that covers the basic patterns you need to make use of Robotlegs in your application. It is *not* an exhaustive list of every pattern you are "allowed" to use. If it was, then it would be much longer! Robotlegs is as flexible as you could hope for; allowing you to develop how you need</p></div>
 h2. Table of Contents
 
 # *"What is Robotlegs":#whatisrobotlegs*
