@@ -4,9 +4,9 @@ The current implementation is extremely lightweight: under 9 kb.
 
 h2. Firstly, Some Context
 
-Central to RobotLegs is the concept of a Context. A Context represents an entire application or a single subsystem [1].
+Central to Robotlegs is the concept of a Context. A Context represents an entire application or a single subsystem [1].
 
-A RobotLegs Context has only a few moving parts:
+A Robotlegs Context has only a few moving parts:
 
 * An Event Dispatcher
 * A Command Map
