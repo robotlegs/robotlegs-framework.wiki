@@ -199,7 +199,7 @@ commandMap.mapEvent(MyCoolCommand, MyAppDataEvent.DATA_WAS_RECEIVED, MyAppDataEv
 
 <pre>//in another framework actor an event is dispatched
 //this triggers the mapped command which is subsequently executed
-dispatchEvent(new MyAppDataEvent(MyAppDataEvent.DATA_WAS_RECEIVED, someTypedPayload))</pre>
+eventDispatcher.dispatchEvent(new MyAppDataEvent(MyAppDataEvent.DATA_WAS_RECEIVED, someTypedPayload))</pre>
 
 h2(#thecontext). The Context
 
@@ -475,9 +475,9 @@ It is important to note that when referring to a singleton above, it is not a Si
 
 h3(#dispatchingeventsfrommodel). Dispatching Events from a Model
 
-The Model class provides a convenience method _dispatchEvent_ for sending framework events:
+Events are dispatched from the Model class with the _eventDispatcher::dispatchEvent_ method:
 
-<pre>dispatchEvent( new ImportantDataEvent(ImportantDataEvent.IMPORTANT_DATA_UPDATED))</pre>
+<pre>eventDispatcher.dispatchEvent( new ImportantDataEvent(ImportantDataEvent.IMPORTANT_DATA_UPDATED))</pre>
 
 Events can be dispatched for any number of reasons, including but not limited to:
 
@@ -534,9 +534,9 @@ While this is technically possible it is *highly discouraged*. Don't do it. Just
 
 h3(#servicedispatchingframeworkevents). Dispatching Framework Events
 
-The Service class provides a convenience method _dispatchEvent_ for sending framework events:
+Events are dispatched from the Service class with the _eventDispatcher::dispatchEvent_ method:
 
-<pre>dispatchEvent( new ImportantServiceEvent(ImportantServiceEvent.IMPORTANT_SERVICE_EVENT))</pre>
+<pre>eventDispatcher.dispatchEvent( new ImportantServiceEvent(ImportantServiceEvent.IMPORTANT_SERVICE_EVENT))</pre>
 
 h2(#unittesting). Unit Testing
 
