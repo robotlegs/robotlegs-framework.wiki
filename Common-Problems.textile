@@ -1,4 +1,12 @@
-Here's a list of some commonly recurring problems that people face when getting started with Robotlegs.
+Here's a list of some commonly recurring problems that people face when getting started with Robotlegs. But first, some advice:
+
+h4. Learning Robotlegs: In Your Own Time
+
+It's not a good idea to learn Robotlegs "on the job". In other words: your first Robotlegs project should not be for a paying client - you simply don't need that kind of pressure when learning a new technology. To speed up the development process Robotlegs makes certain assumptions, and without a good understanding of the framework you may end up fighting against those assumptions.
+
+h4. Learning Robotlegs: One Thing At A Time
+
+It's never a good idea to try to learn too many new things at the same time in the same project - when things go wrong you won't have the experience to determine which "new thing" is causing problems. For example: Robotlegs and AS3-Signals work very well together, but I wouldn't recommend combining them in one project until you have a solid understanding of each in isolation.
 
 h3. Problem: Injection Doesn't Occur
 
