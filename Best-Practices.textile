@@ -153,9 +153,9 @@ public class GalleryLabelMediator extends Mediator implements IMediator
 	override public function onRegister():void
 	{
 		//adding an event listener to the Context for framework events
-		eventDispatcher.addEventListener( MyCustomEvent.DO_STUFF, handleDoStuff );
+		addEventListenerTo( eventDispatcher, MyCustomEvent.DO_STUFF, handleDoStuff );
 		//adding an event listener to the view component being mediated
-		myCustomComponent.addEventListener( MyCustomEvent.DID_SOME_STUFF, handleDidSomeStuff );
+		addEventListener( myCustomComponent, MyCustomEvent.DID_SOME_STUFF, handleDidSomeStuff)
 	}
 	
 	protected function handleDoStuff(event:MyCustomEvent):void
@@ -175,16 +175,55 @@ public class GalleryLabelMediator extends Mediator implements IMediator
 }
 </pre>
 
-NOTE: It is recommended practice to use the "addEventListenerTo()" helper method to facilitate swift Garbage Collection of Mediators and their view components, like so:
+h3. Adding Event Listeners to a Mediator
 
-<pre>
-	override public function onRegister():void
-	{
-		//adding an event listener to the Context for framework events
-		addEventListenerTo( eventDispatcher, MyCustomEvent.DO_STUFF, handleDoStuff );
-		//adding an event listener to the view component being mediated
-		addEventListener( myCustomComponent, MyCustomEvent.DID_SOME_STUFF, handleDidSomeStuff)
-	}
-</pre>
+Event listeners are the eyes and ears of concrete Mediator classes. Since all communication within the framework is handles via native Flash events, event listeners will be placed on Mediators to respond to their interests. In addition to framework events, Mediators listen for events from the view components that they are actively mediating.
 
-The "addEventListenerTo()" helper method keeps track of listeners, and removes them automatically upon mediator removal. 
+It is common to add mediators in the onRegister method of the Mediator. At this phase of the Mediator's lifecycle, it has been registered and its view component and other dependencies have been injected. The onRegister method must be overridden in concrete Mediator classes.
+
+Mediators are equipped with a convenience method, _addEventListenerTo_. This method registers each event added to the Mediator, and ensures that the event is removed when the mediator is unregistered from the framework. It is important to remove events in Flash, as events that are added, but not removed from a class eliminate the Player's ability to perform runtime Garbage Collection on that class. It is possible to add your event listeners with the traditional Flash syntax, but be aware that you will also need to remove them manually as well.
+
+h3. Listening for Framework Events
+
+All of the actors in the framework carry an _eventDispatcher_ property that is injected into the class when it has been instantiated. The _eventDispatch_ is a Mediator's mechanism for sending and receiving framework events. 
+
+@addEventListenerTo(eventDispatcher, SomeEvent.IT_IS_IMPORTANT, handleFrameworkEvent)@
+
+Using this syntax, a Mediator is now listening for _SomeEvent.IT_IS_IMPORTANT_ which will be handled by a class method called _handleFrameworkEvent_
+
+h3. Dispatching Framework Events
+
+An equally important duty of a Mediator is sending out events to the framework that other actors might be interested in. These events are generally sent in response to some interaction with the mediated view component by the user of the application. Again, a convenience method is supplied to reduce some of the typing necessary to dispatch an event to the framework
+
+@dispatch(new SomeEvent(SomeEvent.YOU_WILL_WANT_THIS, myViewComponent.someData))@
+
+This event can now be received by other Mediators or execute a command. The Mediator that dispatched the event is not concerned with how other actors within the application will respond to the event, it is simply broadcasting the message that something has occurred. A mediator may also listen for the events that it dispatches, and respond to them accordingly.
+
+h3. Listening for View Component Events
+
+A Mediator is responsible for listening to events dispatched by the view component being mediated. This can be a single component, such as a TextField or Button, or a complex hierarchy of nested components. When a view component event has been added to a mediator it will be handled by the class method designated to handle the event. When the event is received, the mediator will examine the payload of the event, the current state of the view component
+
+*examine the payload of the event (if it exists)
+*examine the current state of the view component
+*perform work on the view component as required
+*send framework events to notify other actors that something has occurred
+
+h3. Accessing Proxies via a Mediator
+
+It is possible to access a Proxy and/or Service directly from a Mediator. This practice is discourage, however, as it will tightly couple the Mediator to the Proxies and/or Services that it has direct access to. It is considered better practice to use framework events for communication between these tiers. 
+
+h3. Accessing Other Mediators
+
+As with Services and Proxies, it is possible to inject and access other Mediators in a Mediator. Again, this practice is highly discourage as the tight coupling can easily be avoided by communication through framework events.
+
+h2. Proxies
+
+_coming soon_
+
+h2. Services
+
+_coming soon_
+
+h2. Unit Testing
+
+_coming soon_
