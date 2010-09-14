@@ -5,7 +5,7 @@ SignalsCommandMap is a bridge between AS3-Signals and Robotlegs to allow for the
 
 "tutorial link":http://joelhooks.com/2010/02/14/robotlegs-as3-signals-and-the-signalcommandmap-example/
 
-h2. "Modular":http://github.com/Stray/robotlegs-utilities-Modular [1]
+h2. "Modular":http://github.com/joelhooks/robotlegs-utilities-Modular [1]
 author(s): Stray and Joel Hooks
 
 A small utility to facilitate communication between multiple Robotlegs Contexts.
