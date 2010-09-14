@@ -4,28 +4,26 @@ Robotlegs is a lightweight AS3 MVCS micro-architecture. Robotlegs was created to
 
 h3. Getting Started:
 
+* "Robotlegs.org":http://www.robotlegs.org/
+* "Robotlegs Knowledgebase":http://knowledge.robotlegs.org/
 * [[Overview]] (needs to be improved).
 * [[Best Practices]]
-* [[RobotLegs Internals]]
+* [[RobotLegs Internals]] (needs to be completed).
 
 h3. Code
 
 * "Robotlegs Library":http://github.com/robotlegs/robotlegs-framework
-* "Robotlegs Unit Tests":http://github.com/robotlegs/robotlegs-tests
 * "Robotlegs Demos and Utilities":http://github.com/robotlegs
 
 h3. Help, Support, Collaboration
 
-* "Robotlegs Wiki":http://wiki.github.com/robotlegs/robotlegs-framework/faq
+* "Robotlegs Knowledgebase":http://knowledge.robotlegs.org/
 * "Robotlegs Discussion Group":http://groups.google.com/group/robotlegs
 * "Robotlegs Issue Tracking":http://github.com/robotlegs/robotlegs-framework/issues
 
-h3. Fictitiously Assembled Questions
-
-* [[FAQ]]
-
 h3. Tutorials and such on the Interblogs:
 
+* "Community Updates":http://www.robotlegs.org/community/
 * "Robotlegs Bloggoweb Postings - Shaun Smith":http://shaun.boyblack.co.za/blog/category/robotlegs/
 * "Flex Image Gallery Demo - Joel Hooks":http://joelhooks.com/2009/07/17/robotlegs-as3-a-dependency-injection-driven-mvcs-framework-for-flashflex-%E2%80%93-inspired-by-puremvc/
 * "FlexUnit 4 Unit Testing and Robotlegs - Joel Hooks":http://joelhooks.com/2009/07/21/unit-testing-with-inversion-of-control-ioc-and-dependency-injection-di-with-the-robotlegs-framework-and-flexunit-4/
