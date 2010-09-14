@@ -1,6 +1,6 @@
 h2. Robotlegs: A pure AS3 micro-architecture for Flash and Flex
 
-Robotlegs is a lightweight AS3 MVCS Micro-Architecture inspired by PureMVC. Robotlegs was created to provide a small, loosly coupled application framework that is easy to test. Where other frameworks are plagued with coupling and Singletons, Robotlegs has none. Bolier plate? Robotlegs avoids it. It is the framework you’ve been looking for.
+Robotlegs is a lightweight AS3 MVCS Micro-Architecture.
 
 h2. Download & Install
 
@@ -24,11 +24,9 @@ _*please note* Robotlegs is currently not compatible with projects compiled with
 
 h2. Terminology
 
-Robotlegs uses the same terminology as PureMVC for many of it's components and concepts, such as:
+Contexts, Mediators, View Components, Models, Services and Commands.
 
-Mediators, View Components, Proxies and Commands.
-
-Collectively, these are referred to as Framework Actors or just actors.
+Collectively, these are referred to as Framework Actors or simply "actors".
 
 h2. Usage
 
@@ -53,8 +51,6 @@ Inside the startup() method you bind a couple of Commands to a startup event and
     	}
     }
 </pre>
-
-NOTE: The 3rd and 4th arguments to the commandMap.mapEvent() method are optional.
 
 Instantiate the Context and pass it a reference to your view. For a Flex application it might look like this:
 
@@ -82,7 +78,7 @@ If you are building a plain ActionScript application, your main Sprite (entry po
     {
     	import flash.display.Sprite;
     	import org.robotlegs.demos.helloflash.HelloContext;
-      
+
     	public class HelloActionScript extends Sprite
     	{
     		private var context:HelloContext;
@@ -95,11 +91,11 @@ If you are building a plain ActionScript application, your main Sprite (entry po
     }
 </pre>
 
-By default, a Context will automatically execute it's startup() method when it's View Component is added to the Stage.
+By default, a Context will automatically execute it's startup() method when it's View Component (the "contextView") is added to the Stage.
 
 **Commands**
 
-Robotlegs make use of native Flash Player events for framework communication. Much like PureMVC, Commands can be bound to events.
+Robotlegs make use of native Flash Player events for framework communication. Commands can be bound to events.
 
 No parameters are passed to a Command's execute method however. Instead, you define the concrete event that will be passed to the Command as a dependency. This relieves you from having to cast the event.
 
@@ -112,13 +108,13 @@ To get a reference to the concrete event that triggered a Command, you must decl
     {
     	[Inject]
     	public var event:SystemEvent;
-      
+
     	[Inject]
     	public var userProxy:UserProxy;
-      
+
     	[Inject]
     	public var messageProxy:MessageProxy;
-      
+
     	override public function execute():void
     	{
     		if ( userProxy.userLoggedIn )
@@ -150,10 +146,10 @@ A Mediator might look something like this:
     {
     	[Inject]
     	public var helloForm:HelloForm;
-      
+
     	[Inject]
     	public var messageProxy:MessageProxy;
-      
+
     	override public function onRegister():void
     	{
     		// View Listeners
@@ -161,12 +157,12 @@ A Mediator might look something like this:
     		// Context Listeners
     		eventDispatcher.addEventListener( MessageProxyEvent.MESSAGE_ADDED, whenMessageAdded );
     	}
-      
+
     	private function onFormSubmitted( e:HelloFormEvent ):void
     	{
     		messageProxy.addMessage( helloForm.getMessage() );
     	}
-      
+
     	private function whenMessageAdded( e:MessageProxyEvent ):void
     	{
     		helloForm.messageTxt.setFocus();
@@ -181,22 +177,22 @@ The Mediator above has two dependencies:
 
 It listens to events from the view, invokes methods on the MessageProxy's API, and listens to the Context's event bus for MessageProxyEvent events.
 
-**Proxies**
+**Models**
 
-Proxies are much like Mediators, but instead of wrapping View Components, they manage access to data (or Models). To configure a Proxy for use in a context, you simply create an injection rule like this:
+Models are similar to Mediators, but instead of wrapping View Components, they manage access to data (or Models). To configure a Model for use in a context, you simply create an injection rule like this:
 
-<pre>injector.mapSingleton( SomeProxy )</pre>
+<pre>injector.mapSingleton( SomeModel )</pre>
 
 You can do that in a Command, or simply in the Context's startup() method.
 
 **Services**
 
-Services are like Proxies, but instead of managing Models, they manage access to remote services.
+Services are like Models, but instead of managing date or state, they manage access to remote services.
 
 <pre>injector.mapSingletonOf( ISomeService, SomeXmlService )</pre>
 
 h2. Now What?
 
-[[Robotlegs Internals]]
 [[Best Practices]]
+[[Robotlegs Internals]]
 [[Collaboration Guide]]
