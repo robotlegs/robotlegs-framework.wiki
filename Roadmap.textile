@@ -1,0 +1,23 @@
+Robotlegs employs "Semantic Versioning":http://semver.org/
+
+h2. Robotlegs v1.1.0
+
+Next minor release
+
+* Mediator EventMap sugar: addViewListener, addContextListener
+** See "Commit":http://github.com/robotlegs/robotlegs-framework/commit/3c426dc003b38d85cb46ca50e177008d4cce058d
+* Deprecate IContextProvider
+* CommandMap.executeCommand
+** See "Gist":https://gist.github.com/11597e33a30351a2e2ad
+
+h2. Robotlegs v2.0.0
+
+Next major release
+
+* Remove IContextProvider
+* Better (composable) Context
+* Mediator#getViewComponent to #get viewComponent, and likewise for set
+
+h2. Wishlist / Under Consideration
+
+* Example
