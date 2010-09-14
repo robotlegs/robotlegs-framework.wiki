@@ -10,7 +10,7 @@ Well, you could file it under [[Cool Tips]]. Lol.
 
 h2. But there's nothing here yet. What should I do?
 
-Go [[Home]], check out the [[Overview]], build an app, and then come back and add an [[FAQ]] or a [[Cool Tip]].
+Go [[Home]], check out the [[Overview]], build an app, and then come back here and add an [[FAQ]] or a [[Cool Tip]].
 
 h2. Where can I go to ask the humans some questions about RobotLegs (and make outrageous suggestions regarding the codebase)?
 
@@ -22,7 +22,7 @@ You can fork this repository: "robotlegs.github.com":http://github.com/robotlegs
 
 h2. I want to collaborate, but I'm new to Git & GitHub. What should I do?
 
-You should create a "GitHub account":http://github.com/plans and then read through this stuff:
+You should create a free "GitHub account":http://github.com/plans and then read through this stuff:
 
 * "GitHub Guides":http://github.com/guides
 * "Git Cheat Sheet":http://cheat.errtheblog.com/s/git
