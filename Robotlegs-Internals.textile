@@ -222,6 +222,7 @@ public class Bev implements IChauffeur
 		trace('Bev::drive');
 		vehicle.drive();
 	}
+}
 
 public interface IVehicle
 {
