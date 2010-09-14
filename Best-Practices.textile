@@ -34,7 +34,7 @@ h2. Table of Contents
 ## "Dispatching Events from a Model":#dispatchingeventsfrommodel 
 ## "Listening for Framework Events in a Model":#listeningforeventsinmodel 
 # *"Services":#services*
-## "Responsibilities of Services":#serviceresponsibilities 
+## "Service Responsibilities":#serviceresponsibilities 
 ## "Mapping a Service":#mappingservice 
 ## "Listening for Framework Events in a Service":#servicelisteningforframeworkevents 
 ## "Dispatching Framework Events":#servicedispatchingframeworkevents 
@@ -352,7 +352,7 @@ Services encapsulate this interaction with external entities, and manage the res
 
 You might notice that the Service and Model base classes are very similar. In fact, you might notice that outside of the class name, they are exactly the same. Why have two classes then? Model and Service classes have entirely different responsibilities within an application. The concrete implementations of these classes will not be similar. Without this separation, you will generally find external service access being performed on Model classes. This creates Models that have the multiple duty of accessing external data, parsing results, handling faults, managing application data state, providing an API for data, providing an API for the service, etc. Separating these tiers helps to alleviate this problem.
 
-h3(#serviceresponsibilities). Responsibilities of Services
+h3(#serviceresponsibilities). Service Responsibilities
 
 A Service class provides your application with an API for interacting with an external service. A service class will contact the external service ad manage the response that it receives. Services are typically stateless entities. They do not store the data that is returned from an external service, but instead send framework events so that response data and faults can be managed by the appropriate framework actors.
 
