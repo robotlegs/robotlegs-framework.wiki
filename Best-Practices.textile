@@ -31,7 +31,7 @@ h2. Table of Contents
 ### "Accessing a Mediator's View Component":#accessingmediatorviewcomponent 
 ### "Adding Event Listeners to a Mediator":#addingeventlistenerstomediators 
 ### "Listening for Framework Events":#mediatorslisteningfroframeworkevents 
-### "Dispatching Framework Events":#Mediatorsdispatchingframeworkevents 
+### "Dispatching Framework Events":#mediatorsdispatchingframeworkevents 
 ### "Listening for View Component Events":#mediatorslisteningforcomponentevents 
 ### "Accessing Models and Services via a Mediator":#accessingmodelsandservicesfrommediators 
 ### "Accessing Other Mediators":#accessingothermediatorsfromamediator 
@@ -512,6 +512,10 @@ In response to an event received from a view component, a mediator might:
 * examine the current state of the view component
 * perform work on the view component as required
 * send framework events to notify other actors that something has occurred
+
+If you need to redispatch an event dispatched by the view component back into the framework, you can make use of the dispatch method inherited from the Mediator class:
+
+<pre>eventMap.mapListener(myMediatedViewComponent, SomeEvent.USER_DID_SOMETHING, dispatch)</pre>
 
 h3(#accessingmodelsandservicesfrommediators). Accessing Models and Services via a Mediator
 
