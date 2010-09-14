@@ -1,25 +1,3 @@
-h1. RobotLegs AS3
+This page has been moved. Please see:
 
-h2. I want to help write documentation, can I add to this FAQ?
-
-Really, you want to help document the project? That's amazing. If we switch to another format we'll bring this stuff with us. It'll be great.
-
-h2. What if it's not a question, but just a cool tip?
-
-Well, you could file it under [[Cool Tips]]. Lol.
-
-h2. But there's nothing here yet. What should I do?
-
-Go [[Home]], check out the [[Overview]], download "RobotLegsLib.swc":http://cloud.github.com/downloads/robotlegs/robotlegs-framework/RobotLegsLib.swc , build an app, and then come back here and add an [[FAQ]] or a [[Cool Tip]].
-
-h2. I want to collaborate, but I'm new to Git & GitHub. What should I do?
-
-You should have a look through the RobotLegs [[Collaboration Guide]].
-
-h2. Where can I go to ask the humans some questions about RobotLegs (and make outrageous suggestions regarding the codebase)?
-
-You can send electronic mail to the "RobotLegs Discussion Group":http://groups.google.com/group/robotlegs
-
-h2. I'm making a demo! How should I name my GitHub repository?
-
-Have a look in the RobotLegs [[Collaboration Guide]].
+h3. "knowledge.robotegs.org":http://knowledge.robotlegs.org/faqs
