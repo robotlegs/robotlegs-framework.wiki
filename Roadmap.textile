@@ -17,6 +17,7 @@ Next major release
 * Remove IContextProvider
 * Better (composable) Context
 * Mediator#getViewComponent to #get viewComponent, and likewise for set
+* Remove IEventDispatcher dependency from EventMap
 
 h2. Wishlist / Under Consideration
 
