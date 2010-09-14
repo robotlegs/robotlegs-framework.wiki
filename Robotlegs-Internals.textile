@@ -1,6 +1,6 @@
 Robotlegs is powered by three things: Dependency Injection, Events, and the Flash Display List.
 
-The current implementation is extremely lightweight: under 9 kb.
+The current implementation is extremely lightweight: approx 9 kB.
 
 h2. Firstly, Some Context
 
