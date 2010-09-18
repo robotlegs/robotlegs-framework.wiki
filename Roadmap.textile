@@ -1,20 +1,12 @@
 Robotlegs employs "Semantic Versioning":http://semver.org/
 
-h2. Robotlegs v1.2.0
+h2. Robotlegs v1.x
 
-Next minor release
-
-* Deprecate Mediator#get/setViewComponent - in order to switch to getter/setter later
-* MediatorMap: contextView listener for REMOVED - when contextView is removed from stage
+No major changes in the foreseeable future, probably only bug-fixes and minor enhancements.
 
 h2. Robotlegs v2.0.0
 
-Next major release
-
-* Remove IContextProvider
-* Better (composable) Context
-* Mediator#get/setViewComponent to #get/set viewComponent
-* Remove IEventDispatcher dependency from EventMap
+Undecided. Feel free to add ideas/suggestions here.
 
 h2. Wishlist / Under Consideration
 
