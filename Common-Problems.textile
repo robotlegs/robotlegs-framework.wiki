@@ -72,6 +72,13 @@ h3. Problem: Event Dispatch Doesn't Work As Expected
 
 Make sure to override the *clone()* method of your custom event class. Events can not be re-dispatched without doing so - even non-bubbling events. It is considered best practice when creating custom events to override clone().
 
+h3. Error: Call to a possibly undefined method X
+
+Ensure that you don't have a property or method with the same name as the package that your class is in. For example:
+
+Package: com.company.project.area.view
+In a class in that package: public var view:SomeView;
+
 h3. Other Problems
 
 Please visit "knowledge.robotlegs.org":http://knowledge.robotlegs.org/
