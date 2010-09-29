@@ -81,10 +81,10 @@ Make sure to override the *clone()* method of your custom event class. Events ca
 
 h2(#package-property). Error: Call to a possibly undefined method X
 
-Ensure that you don't have a property or method with the same name as the package that your class is in. For example:
+Ensure that you don't have a property or method with the same name as the package that your class is in. For example, this is *wrong*:
 
-Package: com.company.project.area.view
-In a class in that package: public var view:SomeView;
+Package: com.company.project.area.*view*
+In a class in that package: public var *view*:SomeView;
 
 h2(#other). Other Problems
 
