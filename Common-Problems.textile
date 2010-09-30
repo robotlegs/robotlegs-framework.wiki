@@ -85,24 +85,30 @@ Among other reasons this error could be the result of not following the AS3 nami
 
 For example something like this:
 
-package controller
+<pre>
+package controller 
 {
-import controller.events.MyEvent;
-import *model*.MyModel;
-import org.robotlegs.mvcs.Command;
-public class MyCommand *extends* Command
-{
-[Inject] public var *model*:MyModel;
-[Inject] public var event:MyEvent;
-override public function execute():void
-{
-     *model*.myMethod();
+	import model.MyModel;
+	import org.robotlegs.mvcs.Command;
+	
+	public class MyCommand extends Command
+	{
+		[Inject]
+		public var model:MyModel;
+		
+		[Inject]
+		public var event:MyEvent;
+		
+		override public function execute():void
+		{
+			model.myMethod();
+		}
+	}
 }
-}
-}
+</pre>
 
 would result in:
-*Error 1180:* Call to a possibly undefined method myMethod.
+*Error 1180:* Call to a possibly undefined method *myMethod*.
 
 and eventually a warning (depending on the SDK):
 *Warning 3599:* Definition name is the same as an imported package name.
