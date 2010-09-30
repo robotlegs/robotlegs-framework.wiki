@@ -81,11 +81,38 @@ Make sure to override the *clone()* method of your custom event class. Events ca
 
 h2(#package-property). Error: Call to a possibly undefined method X
 
-Ensure that you don't have a property or method with the same name as the package that your class is in. For example, this is *wrong*:
+Among other reasons this error could be the result of not following the AS3 naming conventions for packages, classes, methods, variables, and so on.
 
-Package: com.company.project.area.*view*
-In a class in that package: public var *view*:SomeView;
+For example something like this:
+
+package controller
+{
+import controller.events.MyEvent;
+import *model*.MyModel;
+import org.robotlegs.mvcs.Command;
+public class MyCommand *extends* Command
+{
+[Inject] public var *model*:MyModel;
+[Inject] public var event:MyEvent;
+override public function execute():void
+{
+     *model*.myMethod();
+}
+}
+}
+
+would result in:
+*Error 1180:* Call to a possibly undefined method myMethod.
+
+and eventually a warning (depending on the SDK):
+*Warning 3599:* Definition name is the same as an imported package name.
+Unqualified references to that name will resolve to the package and not the definition.
+If a definition is named the same as a package that is in scope, then any unqualified references to that name will resolve to the package instead of the definition.
+This can result in unexpected errors when attempting to reference the variable.
+Any references to the definition need to be qualified to resolve to the definition and not the package.
+  
+It wouldn't hurt to read the "Coding Conventions":http://opensource.adobe.com/wiki/display/flexsdk/Coding+Conventions  again (and again).
 
 h2(#other). Other Problems
 
-Please visit "knowledge.robotlegs.org":http://knowledge.robotlegs.org/
+Please visit "knowledge.robotlegs.org":http://knowledge.robotlegs.org
