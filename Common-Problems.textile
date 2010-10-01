@@ -107,16 +107,18 @@ package controller
 }
 </pre>
 
-would result in:
-*Error 1180:* Call to a possibly undefined method *myMethod*.
+would result in: *Error 1180:* Call to a possibly undefined method *myMethod*
 
 and eventually a warning (depending on the SDK):
+
 *Warning 3599:* Definition name is the same as an imported package name.
-Unqualified references to that name will resolve to the package and not the definition.
-If a definition is named the same as a package that is in scope, then any unqualified references to that name will resolve to the package instead of the definition.
-This can result in unexpected errors when attempting to reference the variable.
-Any references to the definition need to be qualified to resolve to the definition and not the package.
-  
+Unqualified references to that name will resolve to the package and not the definition. If a definition is named the same as a package that is in scope, then any unqualified references to that name will resolve to the package instead of the definition. This can result in unexpected errors when attempting to reference the variable. Any references to the definition need to be qualified to resolve to the definition and not the package.
+
+h4. Solution - Package your classes properly
+
+This would be incorrect: model.SomeModel
+This would be better: domain.project.area.model.SomeModel
+
 It wouldn't hurt to read the "Coding Conventions":http://opensource.adobe.com/wiki/display/flexsdk/Coding+Conventions  again (and again).
 
 h2(#other). Other Problems
