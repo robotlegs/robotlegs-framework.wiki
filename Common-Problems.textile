@@ -6,6 +6,7 @@ Here's a list of some commonly recurring problems that people face when getting 
 ** "Injected Properties Are Null In Constructor":#null-in-constructor
 # "Problem: Things Works For A While And Then Mysteriously Stop":#mysteriously-stops
 # "Problem: Event Dispatch Doesn't Work As Expected":#event-dispatch-broken
+# "Problem: Mediator Not Running onRegister":#mediator-not-running-onregister
 # "Error: Call to a possibly undefined method X":#package-property
 # "Error: Injector missing rule for X":#injection-errors
 ** "Missing Injection Mapping":#missing-injection-mapping
@@ -125,6 +126,16 @@ public class HelloActionScript extends Sprite
 h1(#event-dispatch-broken). Problem: Event Dispatch Doesn't Work As Expected
 
 Make sure to override the *clone()* method of your custom event class. Events can not be re-dispatched without doing so - even non-bubbling events. It is considered best practice when creating custom events to override clone().
+
+h1(#mediator-not-running-onregister). Problem: Mediator Not Running onRegister
+
+*Check*: Have you created a mapping for this view-mediator pair? All mappings need to be provided manually.
+
+*Check*: Is your view being added to the stage? The mediator onRegister() method runs after the view has landed on stage. It's possible to addChild(view) without the view actually being added to the stage, if the parent is not on stage.
+
+*Check*: If your view is definitely mapped to the mediator and is definitely being added to the stage: has your view hit the stage *before* the mapping was made?
+
+*Note*: Generally you should aim to list your mediator mappings from the inside out - map the most deeply nested view first, and your contextView last. This ensures that if you have an init() function in your parent view that adds the internal children, and is triggered by the onRegister of the parent mediator, all the child mappings will already have been made before this code runs, and your views won't hit the stage before their mappings have been made.
 
 h1(#package-property). Error: Call to a possibly undefined method X
 
