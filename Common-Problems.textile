@@ -1,13 +1,43 @@
 Here's a list of some commonly recurring problems that people face when getting started with Robotlegs.
 
 # "Problem: Injection Doesn't Occur":#no-injection
+** "Incorrect Injection Point Declaration":#bad-metadata
+** "Metadata Stripping":#metadata-stripping
+** "Injected Properties Are Null In Constructor":#null-in-constructor
 # "Problem: Things Works For A While And Then Mysteriously Stop":#mysteriously-stops
-# "Problem: Injected Properties Are Null In Constructor":#null-in-constructor
 # "Problem: Event Dispatch Doesn't Work As Expected":#event-dispatch-broken
 # "Error: Call to a possibly undefined method X":#package-property
 # "Other Problems":#other
 
-h2(#no-injection). Problem: Injection Doesn't Occur
+h1(#no-injection). Problem: Injection Doesn't Occur
+
+h2(#bad-metadata). Incorrect Injection Point Declaration
+
+Here is how a correctly defined property injection point looks:
+
+<pre>
+[Inject]
+public var someValue:SomeType;
+</pre>
+
+*Note:* the injected property *must* be public. This is wrong:
+
+<pre>
+[Inject]
+private var someValue:SomeType;
+</pre>
+
+*Note:* Metadata is case-sensitive. These are wrong:
+
+<pre>
+[inject]
+[INJECT]
+[InJect]
+</pre>
+
+Incorrect injection point declaration won't throw errors, your application just won't work correctly.
+
+h2(#metadata-stripping). Metadata Stripping
 
 The Flash/Flex compiler will strip out non-standard metadata unless you tell it not to - this includes the [Inject] and [PostConstruct] metadata that Robotlegs needs to function correctly. Sometimes, when building an AIR application for example, the metadata will stay intact while debugging but will be stripped out when you publish your release build. You need to tell the compiler that you want it to keep the [Inject] and [PostConstruct] metadata tags.
 
@@ -19,11 +49,37 @@ Right-click your project and click Properties. Go to "Flex Compiler", and under 
 
 <pre>-keep-as3-metadata+=Inject -keep-as3-metadata+=PostConstruct</pre>
 
+*Note:* This is not necessary if you are compiling against the Robotlegs SWC. The SWC includes these arguments for you.
+
 h4. Flash IDE Solution
 
 Select "Export SWC" in your publish settings. This will force the Flash compiler to keep all metadata intact.
 
-h2(#mysteriously-stops). Problem: Things Works For A While And Then Mysteriously Stop
+h2(#null-in-constructor). Injected Properties Are Null In Constructor
+
+Dependencies injected via setter/property injection are not available until *after* the instance has been created - it's pretty easy to visualize, just imagine doing it by hand: first you create the new instance and *then* you set the properties.
+
+h4. PostConstruct Solution
+
+The most common solution to this problem is to remove the code from your constructor and place it into a public method with [PostConstruct] metadata placed above it, like so:
+
+<pre>
+[PostConstruct]
+public function init():void
+{
+    // all dependencies have now been satisfied
+}
+</pre>
+
+*Note:* [PostConstruct] metadata is case-sensitive.
+
+h4. Constructor Injection Solution
+
+Instead of using property/setter injection you can use constructor injection, simply define your dependencies as constructor arguments.
+
+*A word of warning about constructor injection:* Due to a bug in the Flash Player (pre 10.1), full type information for constructor arguments is only available after the affected class has been instantiated at least once. To work around this bug, SwiftSuspenders (the default DI/IoC framework that Robotlegs uses) checks if type information for the arguments is available when performing constructor injection. If not, SwiftSuspenders will create one throw-away instance of the class. Because of this behavior, *it is important not to start any complex processes in constructors of classes that are used with constructor injection*.
+
+h1(#mysteriously-stops). Problem: Things Works For A While And Then Mysteriously Stop
 
 Make sure to hang on to your context! We've seen a lot of people make this simple mistake. Consider the following (the WRONG way):
 
@@ -53,33 +109,13 @@ public class HelloActionScript extends Sprite
 }
 </pre>
 
-h2(#null-in-constructor). Problem: Injected Properties Are Null In Constructor
+*Note:* keep a reference to your context instance.
 
-Dependencies injected via setter/property injection are not available until *after* the instance has been created - it's pretty easy to visualize, just imagine doing it by hand: first you create the new instance and *then* you set the properties.
-
-h4. PostConstruct Solution
-
-The most common solution to this problem is to remove the code from your constructor and place it into a public method with [PostConstruct] metadata placed above it, like so:
-
-<pre>
-[PostConstruct]
-public function init():void
-{
-    // all dependencies have now been satisfied
-}
-</pre>
-
-h4. Constructor Injection Solution
-
-Instead of using property/setter injection you can use constructor injection, simply define your dependencies as constructor arguments.
-
-*A word of warning about constructor injection:* Due to a bug in the Flash Player (pre 10.1), full type information for constructor arguments is only available after the affected class has been instantiated at least once. To work around this bug, SwiftSuspenders (the default DI/IoC framework that Robotlegs uses) checks if type information for the arguments is available when performing constructor injection. If not, SwiftSuspenders will create one throw-away instance of the class. Because of this behavior, *it is important not to start any complex processes in constructors of classes that are used with constructor injection*.
-
-h2(#event-dispatch-broken). Problem: Event Dispatch Doesn't Work As Expected
+h1(#event-dispatch-broken). Problem: Event Dispatch Doesn't Work As Expected
 
 Make sure to override the *clone()* method of your custom event class. Events can not be re-dispatched without doing so - even non-bubbling events. It is considered best practice when creating custom events to override clone().
 
-h2(#package-property). Error: Call to a possibly undefined method X
+h1(#package-property). Error: Call to a possibly undefined method X
 
 Among other reasons this error could be the result of not following the AS3 naming conventions for packages, classes, methods, variables, and so on.
 
@@ -121,6 +157,6 @@ This would be better: domain.project.area.model.SomeModel
 
 It wouldn't hurt to read the "Coding Conventions":http://opensource.adobe.com/wiki/display/flexsdk/Coding+Conventions  again (and again).
 
-h2(#other). Other Problems
+h1(#other). Other Problems
 
 Please visit "knowledge.robotlegs.org":http://knowledge.robotlegs.org
