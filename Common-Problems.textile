@@ -8,6 +8,7 @@ Here's a list of some commonly recurring problems that people face when getting 
 # "Problem: Event Dispatch Doesn't Work As Expected":#event-dispatch-broken
 # "Error: Call to a possibly undefined method X":#package-property
 # "Error: Injector missing rule for X":#injection-errors
+** "Missing Injection Mapping":#missing-injection-mapping
 ** "Inconsistent Injection Mapping":#inconsistent-injection-mapping
 # "Other Problems":#other
 
