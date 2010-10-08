@@ -35,6 +35,13 @@ private var someValue:SomeType;
 [InJect]
 </pre>
 
+*Note:* A semi-colon after your [Inject] will stop it working. This is wrong:
+
+<pre>
+[Inject];
+public var someValue:SomeType;
+</pre>
+
 Incorrect injection point declaration won't throw errors, your application just won't work correctly.
 
 h2(#metadata-stripping). Metadata Stripping
