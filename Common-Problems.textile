@@ -7,6 +7,8 @@ Here's a list of some commonly recurring problems that people face when getting 
 # "Problem: Things Works For A While And Then Mysteriously Stop":#mysteriously-stops
 # "Problem: Event Dispatch Doesn't Work As Expected":#event-dispatch-broken
 # "Error: Call to a possibly undefined method X":#package-property
+# "Error: Injector missing rule for X":#injection-errors
+** "Inconsistent Injection Mapping":#inconsistent-injection-mapping
 # "Other Problems":#other
 
 h1(#no-injection). Problem: Injection Doesn't Occur
@@ -79,6 +81,7 @@ public function init():void
 </pre>
 
 *Note:* [PostConstruct] metadata is case-sensitive.
+
 
 h4. Constructor Injection Solution
 
@@ -163,6 +166,43 @@ This would be incorrect: model.SomeModel
 This would be better: domain.project.area.model.SomeModel
 
 It wouldn't hurt to read the "Coding Conventions":http://opensource.adobe.com/wiki/display/flexsdk/Coding+Conventions  again (and again).
+
+
+h1(#injection-errors). Error: Injector missing rule for X
+
+h2(#missing-injection-mapping). Missing Injection Mapping
+
+The injector needs to be provided with a rule about how to fulfil each injection. If you have an [Inject] point, you must have a corresponding mapping on the injector, either directly through the injector mapping methods or through the commandMap, viewMap and mediatorMap.
+
+h2(#inconsistent-injection-mapping). Inconsistent Injection Mapping
+
+Remember that if you've mapped a class using mapSingletonOf then you must inject using the *first* parameter and not the concrete class.
+
+<pre>
+injector.mapSingletonOf(ISomeType, SomeType);
+injector.mapSingletonOf(BaseSomeType, SpecialSomeType);
+</pre>
+
+So, these injections will be fine:
+
+<pre>
+[Inject]
+public var someValue:ISomeType;
+
+[Inject]
+public var someOtherValue:BaseSomeType;
+</pre>
+
+But these injections will produce an injection error:
+
+<pre>
+[Inject]
+public var someValue:SomeType;
+
+[Inject]
+public var someOtherValue:SpecialSomeType;
+</pre>
+
 
 h1(#other). Other Problems
 
