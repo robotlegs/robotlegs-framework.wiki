@@ -177,7 +177,7 @@ h4. Solution - Package your classes properly
 This would be incorrect: model.SomeModel
 This would be better: domain.project.area.model.SomeModel
 
-It wouldn't hurt to read the "Coding Conventions":http://opensource.adobe.com/wiki/display/flexsdk/Coding+Conventions  again (and again).
+It wouldn't hurt to read the "Coding Conventions":http://opensource.adobe.com/wiki/display/flexsdk/Coding+Conventions  again (*and again and again*).
 
 
 h1(#injection-errors). Error: Injector missing rule for X
