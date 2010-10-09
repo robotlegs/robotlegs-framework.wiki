@@ -4,7 +4,7 @@ Here's a list of some commonly recurring problems that people face when getting 
 ** "Incorrect Injection Point Declaration":#bad-metadata
 ** "Metadata Stripping":#metadata-stripping
 ** "Injected Properties Are Null In Constructor":#null-in-constructor
-# "Problem: Things Works For A While And Then Mysteriously Stop":#mysteriously-stops
+# "Problem: Things Work For A While And Then Mysteriously Stop":#mysteriously-stops
 # "Problem: Event Dispatch Doesn't Work As Expected":#event-dispatch-broken
 # "Problem: Mediator Not Running onRegister":#mediator-not-running-onregister
 # "Error: Call to a possibly undefined method X":#package-property
@@ -91,7 +91,7 @@ Instead of using property/setter injection you can use constructor injection, si
 
 *A word of warning about constructor injection:* Due to a bug in the Flash Player (pre 10.1), full type information for constructor arguments is only available after the affected class has been instantiated at least once. To work around this bug, SwiftSuspenders (the default DI/IoC framework that Robotlegs uses) checks if type information for the arguments is available when performing constructor injection. If not, SwiftSuspenders will create one throw-away instance of the class. Because of this behavior, *it is important not to start any complex processes in constructors of classes that are used with constructor injection*.
 
-h1(#mysteriously-stops). Problem: Things Works For A While And Then Mysteriously Stop
+h1(#mysteriously-stops). Problem: Things Work For A While And Then Mysteriously Stop
 
 Make sure to hang on to your context! We've seen a lot of people make this simple mistake. Consider the following (the WRONG way):
 
