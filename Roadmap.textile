@@ -14,3 +14,4 @@ h2. Wishlist / Under Consideration
 * MediatorMap: map mediators to abstract classes and interfaces
 * MediatorMap and ViewMap: subscribe to a centralized context view event listener. See: "fork":http://github.com/tschneidereit/robotlegs/tree/centralized-view-events
 * Centralized context view event listener: ability to listen to arbitrary events
+* Suspended mode: Disable all events in a context to allow for removal and later re-addition of the contextView without destroying all mediators. Ramifications have to be considered carefully, of course
