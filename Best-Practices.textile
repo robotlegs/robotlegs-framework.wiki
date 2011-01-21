@@ -581,7 +581,8 @@ The event dispatched above could be caught by a Mediator as follows:
 <pre>
 override public function onRegister():void
 {
-	eventMap.mapListener(eventDispatcher, ImportantDataEvent.IMPORTANT_DATA_UPDATED, handleImportantDataEvent, ImportantDataEvent);
+	eventMap.mapListener(eventDispatcher, ImportantDataEvent.IMPORTANT_DATA_UPDATED, 
+           handleImportantDataEvent, ImportantDataEvent);
 }
 </pre>
 
@@ -717,7 +718,9 @@ The following is the Flickr service class from the "Image Gallery":http://github
 			for each(var flickrPhoto:Photo in results)
 			{
 				var photo:GalleryImage = new GalleryImage()
-				var baseURL:String = 'http://farm' + flickrPhoto.farmId + '.static.flickr.com/' + flickrPhoto.server + '/' + flickrPhoto.id + '_' + flickrPhoto.secret;
+				var baseURL:String = 'http://farm' + flickrPhoto.farmId 
+                                    + '.static.flickr.com/' + flickrPhoto.server + '/' + flickrPhoto.id 
+                                    + '_' + flickrPhoto.secret;
 				photo.thumbURL = baseURL + '_s.jpg';
 				photo.URL = baseURL + '.jpg';
 				gallery.photos.addItem( photo );
