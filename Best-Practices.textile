@@ -258,7 +258,7 @@ At the heart of any Robotlegs implementation lies the Context. The Context, or C
 			commandMap.mapEvent( ContextEvent.STARTUP, StartupCommand, ContextEvent, true );
 						
 			//Start the Application (triggers the StartupCommand)
-			dispatch(new ContextEvent(ContextEvent.STARTUP));
+			dispatchEvent(new ContextEvent(ContextEvent.STARTUP));
 		}
 	}
 }</pre>
