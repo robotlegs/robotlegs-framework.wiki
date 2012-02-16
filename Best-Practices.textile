@@ -840,4 +840,3 @@ After the data has been converted to the objects specific to the application dom
 h4(#serviceevents). Service Events
 
 The final corner of the service triad is the custom event. Without events, services are mute. Any work they might do will go unnoticed by the other application actors. A service will make use of custom events to provide itself with a voice to the broader application. Events do not have to be singular in purpose. If the service is transforming the data it can make use of a common event to dispatch strongly typed data to interested application actors.
-
