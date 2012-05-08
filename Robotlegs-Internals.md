@@ -1,13 +1,14 @@
-h1. Robotlegs Internals
+# Robotlegs Internals
 
+## Overview
 
+Please note: this tutorial is for Robotlegs v1.x.x
 
-
-h3. What Is This?
+### What Is This?
 
 This document explains the mechanics of the Robotlegs framework. I'm going to avoid the theory (design) and focus purely on how Robotlegs fits together. There are a number of documents that focus on how to use Robotlegs, but this document will work from the inside-out: how might one go about building a framework like Robotlegs?
 
-h3. Who Are You?
+### Who Are You?
 
 1. You're a Flash/Flex developer who's interested in Robotlegs.
 
@@ -15,30 +16,23 @@ h3. Who Are You?
 
 3. You are familiar with the design aspects of programming: coupling, cohesion, architecture and design.
 
-h3. What Do You Need?
+### What Do You Need?
 
 To follow along, you'll need the Robotlegs v1.1.0 (or above) SWC:
 
-"Robotlegs.org":http://www.robotlegs.org/
+http://www.robotlegs.org/
 
 Hit the fat download button, unpack the ZIP, and grab the SWC from the "bin" folder. Create a new project in your favourite IDE/editor and add the SWC to your source path.
 
-h3. What Are We Going To Do?
+### What Are We Going To Do?
 
 We're going to talk about dependency injection, look at some code, design a little application framework. That kind of thing.
 
-
-
-
-
-
-
-
-h2. Part I: Dependency Configuration
+## Part I: Dependency Configuration
 
 You know the Factory pattern? A DI container is just a factory. You tell it how you'd like your objects to be constructed, and it constructs them for you. 
 
-h3. "When I ask for a Sprite, give me one. Many thanks, bev."
+### "When I ask for a Sprite, give me one. Many thanks, bev."
 
 <pre>
 // Create a DI container
@@ -57,7 +51,7 @@ trace('identical=' + (spr1 == spr2));
 
 Notice that the container gives us the same instance every time we ask for one - this is because we mapped it as a singleton.
 
-h3. "When I ask for a Sprite, give me a Sprite. A new one, every time."
+### "When I ask for a Sprite, give me a Sprite. A new one, every time."
 
 <pre>
 // Map as Class
@@ -69,7 +63,7 @@ var spr4:Sprite = injector.getInstance(Sprite);
 trace('identical=' + (spr3 == spr4));
 </pre>
 
-h3. "When I ask for a Sprite, give me this one."
+### "When I ask for a Sprite, give me this one."
 
 <pre>
 var spr5:Sprite = new Sprite();
@@ -83,7 +77,7 @@ var spr7:Sprite = injector.getInstance(Sprite);
 trace('identical=' + (spr5 == spr6 && spr6 == spr7 && spr7 == spr5));
 </pre>
 
-h3. "When I ask for a DisplayObject, give me a MovieClip. The same one, every time."
+### "When I ask for a DisplayObject, give me a MovieClip. The same one, every time."
 
 <pre>
 // Map Singleton Of
@@ -95,7 +89,7 @@ var obj2:DisplayObject = injector.getInstance(DisplayObject);
 trace('isMovieClip=' + (obj1 is MovieClip));
 </pre>
 
-h3. Ugly Duckling
+### Ugly Duckling
 
 I said I wouldn't talk about design, but I must point out that the IInjector interface is a little on the ugly side - there are nicer ways to configure these kinds of rules. But there's a practical reason for it's bland style: it's an adapter.
 
@@ -103,24 +97,21 @@ Consider it the smallest set of features that any good DI solution should provid
 
 Robotlegs talks to your DI container through this interface, but that doesn't mean that *you* have to.
 
-h3. "When I ask for a Treat, I'd like some Hot Chocolate and a Back Rub."
+### "When I ask for a Treat, I'd like some Hot Chocolate and a Back Rub."
 
 <pre>
 // ?
 </pre>
 
-h3. "That wasn't even dependency injection."
+### "That wasn't even dependency injection."
 
 No, it wasn't. You're not really supposed to use it directly. For configuration, sure, but not in your application code. Dependency Injection is where objects are *provided* with their dependencies, not where they *ask* for them.
 
-h3. "This is all very long winded, you suck."
+### "This is all very long winded, you suck."
 
 As I said, I'm going to avoid delving into theory/design and just focus on the mechanics for now. The examples above show how dependencies are configured and resolved using the IInjector adapter; things get more interesting when we need to construct complex object graphs with nested dependencies.
 
-
-
-
-h2. Part II: Declaring Dependencies
+## Part II: Declaring Dependencies
 
 You can mark public properties and methods with the [Inject] annotation, like this:
 
@@ -148,7 +139,7 @@ It's worth noting that the 'vehicle' property will be null inside the constructo
 
 Also, any property or method marked for injection *must* be public - the properties get injected from the outside, the injector must be able to write to them.
 
-h3. "How do I know when all dependencies have been injected?"
+### "How do I know when all dependencies have been injected?"
 
 You can annotate a public method with [PostConstruct] like so:
 
@@ -169,7 +160,7 @@ public class Bev implements IChauffeur
 
 The annotated method will be called after all dependencies have been satisfied.
 
-h3. "What about constructor injection?"
+### "What about constructor injection?"
 
 Yes, you can do that. In which case:
 
@@ -195,14 +186,9 @@ No metadata! And, the property is available immediately. Brilliant, except that 
 
 More info on Constructor vs Setter Injection:
 
-"Constructor-Injection-Vs-Setter-Injection":http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/
+http://shaun.boyblack.co.za/blog/2009/05/01/constructor-injection-vs-setter-injection/
 
-
-
-
-
-
-h2. Part III: Dependency Resolution
+## Part III: Dependency Resolution
 
 Let's have a look at everything we've discussed so far. We need a chauffeur to drive us somewhere. The chauffeur needs a vehicle, and the vehicle needs an engine.
 
@@ -279,13 +265,11 @@ chauffeur.drive();
 
 Let me point out once again that using the IInjector to pull instances out of the container manually (in your application code) is not the recommended usage pattern: doing so turns the container into a Service Locator - one of the very things we are trying to avoid in our application code.
 
-
-
-h2. Part IV: Building A Framework Around A Container
+## Part IV: Building A Framework Around A Container
 
 Now that we've seen how dependency injection works, and how to configure and declare dependencies, let's look at how we might build an application framework using a DI container.
 
-h4. 1. An Event Dispatcher
+#### 1. An Event Dispatcher
 
 We want our objects to communicate, so let's throw an Event Dispatcher into a container:
 
@@ -293,7 +277,7 @@ We want our objects to communicate, so let's throw an Event Dispatcher into a co
 injector.mapValue(IEventDispatcher, new EventDispatcher());
 </pre>
 
-h4. 2. The Injector
+#### 2. The Injector
 
 We also want the injector itself to be available anywhere in our application:
 
@@ -301,7 +285,7 @@ We also want the injector itself to be available anywhere in our application:
 injector.mapValue(IInjector, injector);
 </pre>
 
-h4. 3. A Display Object Container
+#### 3. A Display Object Container
 
 And, we'd like to have a reference to the root display node for our application:
 
@@ -311,7 +295,7 @@ injector.mapValue(DisplayObjectContainer, view);
 
 That's actually all we need to build a pretty decent framework. We have a communication bus, a way to configure and resolve dependencies, and a place to throw our view components.
 
-h3. Robotlegs MVCS
+### Robotlegs MVCS
 
 The Robotlegs MVCS framework is put together in much the same way. We throw some things into a container:
 
@@ -324,11 +308,11 @@ The Robotlegs MVCS framework is put together in much the same way. We throw some
 
 We've talked about the first three already. What about the others?
 
-h4. 4. The Reflector
+#### 4. The Reflector
 
 In the same way that Robotlegs outsources dependency injection to a container by using the IInjector adapter, class inspection is done through the IReflector adapter.
 
-h4. 5. The Command Map
+#### 5. The Command Map
 
 The Command Map listens to the Event Dispatcher. You map Commands to Events, and the Command Map constructs and executes Commands when those Events are dispatched on the Event Dispatcher.
 
@@ -385,11 +369,11 @@ public class SomeCommand
 
 Notice that nobody is holding on to the freshly constructed command instance - it will be free for garbage collection as soon as execute has finished... executing.
 
-h4. 6. The Mediator Map
+#### 6. The Mediator Map
 
 Mediators allow your view components to be completely framework/application-unaware. You can read more about them here:
 
-"Best-Practices#mediators":http://wiki.github.com/robotlegs/robotlegs-framework/best-practices#mediators
+https://github.com/robotlegs/robotlegs-framework/wiki/best-practices#wiki-mediators
 
 The Mediator Map listens to the DisplayObjectContainer. You map Mediator Classes to View Component Classes, and the Mediator Map constructs and registers Mediators when their corresponding View Components are added to the stage (anywhere inside the DisplayObjectContainer).
 
@@ -414,15 +398,13 @@ public class SomeMediator extends Mediator
 }
 </pre>
 
-h4. The Context
+#### The Context
 
 The Context is a place to hang your hat. It's job is to construct and configure the framework apparatus (the IInjector, Command Map, Mediator Map etc), throw them into the DI container, and provide a convenient hook for application startup. You can read more about it here:
 
-"Best-Practices#thecontext":http://wiki.github.com/robotlegs/robotlegs-framework/best-practices#thecontext
+https://github.com/robotlegs/robotlegs-framework/wiki/best-practices#wiki-thecontext
 
-
-
-h2. Part V: Review
+## Part V: Review
 
 Robotlegs is simply a set of utilities that communicate with a Dependency Injection container by way of an adapter.
 
