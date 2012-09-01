@@ -428,15 +428,20 @@ The above assumes that the view component was previously mapped to a mediator us
 
 h3(#mappingthecontextview). Mapping the Main Application (_contextView_) Mediator
 
-It is a common pattern to map the contextView to a mediator. This is a special situation, as the automatic mediation cannot be performed on the contextView, as it is already added to the stage and will no longer fire the appropriate events the _mediatorMap_ uses to provide this convenience. Typically, this mapping can be done inside the _startup()_ method of the Context that holds a reference to the _contextView_:
+It is a common pattern to map the contextView to a mediator.
 
-<pre>override public function startup():void
+Typically, this mapping can be done inside the _startup()_ method of the Context that holds a reference to the _contextView_:
+
+<pre>
+override public function startup():void
 {
-	mediatorMap.mapView(MediateApplicationExample, AppMediator);
-	mediatorMap.createMediator(contextView);
-}</pre>
+	mediatorMap.mapView(AppContextView, AppContextMediator);
+}
+</pre>
 
 The _contextView_ is now fully mediated and can send and receive framework events.
+
+*Important*: It is important to understand that this behavior can have unexpected consequences. Because the contextView is generally already on stage at the time of mapping, Robotlegs creates a mediator for the contextView immediately as soon as you map it - _this will trigger injection, which in turn might cause a chain reaction during configuration of your app. To avoid unexpected behavior it is recommended that you map your context mediator last_.
 
 h3(#accessingmediatorviewcomponent). Accessing a Mediator's View Component
 
