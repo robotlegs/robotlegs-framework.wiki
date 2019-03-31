@@ -748,7 +748,8 @@ package org.robotlegs.demos.imagegallery.remote.services
 
 The FlickrGalleryService provides a very simple interface for connecting to a gallery service. The application can _loadGallery_, _search_, and find out if _searchAvailable_ is true or false. This interface is defined by the IGalleryService interface:
 
-<pre>package org.robotlegs.demos.imagegallery.remote.services
+```as3
+package org.robotlegs.demos.imagegallery.remote.services
 {
 	public interface IGalleryImageService
 	{
@@ -756,13 +757,15 @@ The FlickrGalleryService provides a very simple interface for connecting to a ga
 		function search(searchTerm:String):void;
 		function get searchAvailable():Boolean;
 	}
-}</pre>
+}
+```
 
 h4(#serviceimplementsinterface). Services Should Implement an Interface
 
 By creating service classes that implement interfaces, it makes it trivial to switch them out at runtime for testing or providing access to additional services to the end users of the application. For example, the FlickrGalleryService can be easily substituted for an XMLGalleryService:
 
-<pre>package org.robotlegs.demos.imagegallery.remote.services
+```as3
+package org.robotlegs.demos.imagegallery.remote.services
 {
 	import mx.rpc.AsyncToken;
 	import mx.rpc.Responder;
@@ -823,7 +826,8 @@ By creating service classes that implement interfaces, it makes it trivial to sw
 			trace(event);
 		}
 	}
-}</pre>
+}
+```
 
 The XML gallery provides access to the same methods as the Flickr and can now be substituted where ever the IGalleryService interface is called for. The services dispatch the same events, and are practically indistinguishable in the final application. In this example, search was not implemented, but the search functionality could be easily implemented in this service as well.
 
