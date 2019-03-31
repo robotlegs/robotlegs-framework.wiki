@@ -412,7 +412,9 @@ h3(#mappingamediator). Mapping a Mediator
 A Mediator can be mapped in any class that has has the _mediatorMap_ instance available. This includes the Mediator, Context, and Command classes.
 
 This is the syntax for mapping a mediator:
-<pre>mediatorMap.mapView( viewClassOrName, mediatorClass, injectViewAs, autoCreate, autoRemove );</pre>
+```as3
+mediatorMap.mapView( viewClassOrName, mediatorClass, injectViewAs, autoCreate, autoRemove );
+```
 
 h3(#automaticmediation). Automatic Mediation of View Components
 
