@@ -661,7 +661,8 @@ h3(#serviceexample). Example Service
 
 The following is the Flickr service class from the "Image Gallery":http://github.com/robotlegs/robotlegs-demos-Bundle/tree/master/FlickrImageGallery/ demo. "The Flickr API AS3 Library":http://code.google.com/p/as3flickrlib/ does a lot of the low level heavy lifting needed to connect to Flickr. This example makes use of that and provides a simple abstraction for use within the scope of the example. 
 
-<pre>package org.robotlegs.demos.imagegallery.remote.services
+```as3
+package org.robotlegs.demos.imagegallery.remote.services
 {
 	import com.adobe.webapis.flickr.FlickrService;
 	import com.adobe.webapis.flickr.Photo;
@@ -742,7 +743,8 @@ The following is the Flickr service class from the "Image Gallery":http://github
 		}
 		
 	}
-}</pre>
+}
+```
 
 The FlickrGalleryService provides a very simple interface for connecting to a gallery service. The application can _loadGallery_, _search_, and find out if _searchAvailable_ is true or false. This interface is defined by the IGalleryService interface:
 
