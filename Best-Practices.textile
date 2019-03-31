@@ -434,12 +434,12 @@ It is a common pattern to map the contextView to a mediator.
 
 Typically, this mapping can be done inside the _startup()_ method of the Context that holds a reference to the _contextView_:
 
-<pre>
+```as3
 override public function startup():void
 {
 	mediatorMap.mapView(AppContextView, AppContextMediator);
 }
-</pre>
+```
 
 The _contextView_ is now fully mediated and can send and receive framework events.
 
