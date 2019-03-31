@@ -590,13 +590,13 @@ Events can be dispatched for any number of reasons, including but not limited to
 
 The event dispatched above could be caught by a Mediator as follows:
 
-<pre>
+```as3
 override public function onRegister():void
 {
 	eventMap.mapListener(eventDispatcher, ImportantDataEvent.IMPORTANT_DATA_UPDATED, 
            handleImportantDataEvent, ImportantDataEvent);
 }
-</pre>
+```
 
 Or, it could trigger a bound Command, mapped in the context (or elsewhere) as follows:
 
