@@ -85,10 +85,10 @@ SwiftSuspenders supports three types of dependency injection.
 For the purposes of this document, we are going to examine Property injection, and how this is used within Robotlegs. There are two options for injecting properties into your class. You can use unnamed, or named injection:
 
  
-```as3 
+
 [Inject]
 public var myDependency:Depedency; //unnamed injection 
-``` 
+
 
 
  
