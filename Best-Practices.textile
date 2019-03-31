@@ -84,11 +84,17 @@ SwiftSuspenders supports three types of dependency injection.
 
 For the purposes of this document, we are going to examine Property injection, and how this is used within Robotlegs. There are two options for injecting properties into your class. You can use unnamed, or named injection:
 
-<pre>[Inject]
-public var myDependency:Depedency; //unnamed injection</pre>
+```as3 
+[Inject]
+public var myDependency:Depedency; //unnamed injection
+ ```
 
-<pre>[Inject(name="myNamedDependency")]
-public var myNamedDependency:NamedDepedency; //named injection</pre>
+
+```as3 
+[Inject(name="myNamedDependency")]
+public var myNamedDependency:NamedDepedency; //named injection
+ ```
+
 
 Injection mappings are supplied to Robotlegs in three places. The MediatorMap, the CommandMap, and through the Injector directly. Both the MediatorMap and the CommandMap are making use of the Injector as well, but they are doing additional work required by these tiers. As the names imply, MediatorMap is used for mapping Mediators, CommandMap is used for mapping Commands, and anything else that needs to be injected (including but not limited to Models) is mapped directly with the Injector.
 
@@ -105,22 +111,34 @@ h4. mapValue
 
 mapValue is used to map a specific instance of an object to an injector. When asked for a specific class, use this specific instance of the class for injection.
 
-<pre>//someplace in your application where mapping/configuration occurs
+```as3 
+//someplace in your application where mapping/configuration occurs
 var myClassInstance:MyClass = new MyClass();
-injector.mapValue(MyClass, myClassInstance);</pre>
+injector.mapValue(MyClass, myClassInstance);
+ ```
 
 
-<pre>//in the class to receive injections
+
+```as3 
+//in the class to receive injections
 [Inject]
-public var myClassInstance:MyClass</pre>
+public var myClassInstance:MyClass
+ ```
+
 
 The instance of MyClass is created and is held waiting to be injected when requested. When it is requested, that instance is used to fill the injection request.
 
-<pre>mapValue(whenAskedFor:Class, instantiateClass:Class, named:String = null)</pre>
+```as3 
+mapValue(whenAskedFor:Class, instantiateClass:Class, named:String = null)
+ ```
+
 
 The instance of MyClass is created and is held waiting to be injected when requested. When it is requested, that instance is used to fill the injection request. It is important to note that since you have manually created a class instance and mapped it with mapValue, the instance will not have it's dependencies injected automatically. You will need to inject the dependencies manually or via the injector:
 
-<pre>injector.injectInto(myClassInstance);</pre>
+```as3 
+injector.injectInto(myClassInstance);
+ ```
+
 
 This will provide the instance with its mapped injectable properties immediately.
 
@@ -128,27 +146,42 @@ h4. mapClass
 
 mapClass provides a _unique_ instance of the mapped class for each injection request.
 
-<pre>//someplace in your application where mapping/configuration occurs
-injector.mapClass(MyClass, MyClass);</pre>
+```as3 
+//someplace in your application where mapping/configuration occurs
+injector.mapClass(MyClass, MyClass);
+ ```
 
 
-<pre>//in the first class to receive injections
+
+```as3 
+//in the first class to receive injections
 [Inject]
-public var myClassInstance:MyClass</pre>
+public var myClassInstance:MyClass
+ ```
 
 
-<pre>//in the second class to receive injections
+
+```as3 
+//in the second class to receive injections
 [Inject]
-public var myClassInstance:MyClass</pre>
+public var myClassInstance:MyClass
+ ```
+
 
 Each of the injections above will provide a _unique_ instance of MyClass to fulfill the request.
 
-<pre>mapClass(whenAskedFor:Class, instantiateClass:Class,  named:String = ""):*;</pre>
+```as3 
+mapClass(whenAskedFor:Class, instantiateClass:Class,  named:String = ""):*;
+ ```
+
 
 The injector provides a method for instantiating mapped objects:
 
-<pre>injector.mapClass(MyClass, MyClass);
-var myClassInstance:MyClass = injector.instantiate(MyClass);</pre>
+```as3 
+injector.mapClass(MyClass, MyClass);
+var myClassInstance:MyClass = injector.instantiate(MyClass);
+ ```
+
 
 This provides an instance of your object and all mapped injection points contained in the object are filled.
 
@@ -156,38 +189,59 @@ h4. mapSingleton
 
 mapSingleton provides a _single_ instance of the requested class for every injection. Providing a single instance of a class across all injections ensures that you maintain a consistent state and don't create unnecessary instances of the injected class. This is a managed single instance, enforced by the framework, and not a Singleton enforced within the class itself. 
 
-<pre>//someplace in your application where mapping/configuration occurs
-injector.mapSingleton(MyClass);</pre>
+```as3 
+//someplace in your application where mapping/configuration occurs
+injector.mapSingleton(MyClass);
+ ```
 
 
-<pre>//in the first class to receive injections
+
+```as3 
+//in the first class to receive injections
 [Inject]
-public var myClassInstance:MyClass</pre>
+public var myClassInstance:MyClass
+ ```
 
 
-<pre>//in the second class to receive injections
+
+```as3 
+//in the second class to receive injections
 [Inject]
-public var myClassInstance:MyClass</pre>
+public var myClassInstance:MyClass
+ ```
+
 
 In the above example, both injections requests will be filled with the same instance of the requested class. _This injection is deferred_, meaning the object is not instantiated until it is first requested.
 
 h4. mapSingletonOf
 
-<pre>mapSingletonOf(whenAskedFor:Class, useSingletonOf:Class, named:String = null)</pre>
+```as3 
+mapSingletonOf(whenAskedFor:Class, useSingletonOf:Class, named:String = null)
+ ```
+
 
 mapSingletonOf is much like mapSingleton in functionality. It is useful for mapping abstract classes and interfaces, where mapSingleton is for mapping concrete class implementations.
 
-<pre>//someplace in your application where mapping/configuration occurs
-injector.mapSingletonOf(IMyClass, MyClass); //MyClass implements IMyClass</pre>
+```as3 
+//someplace in your application where mapping/configuration occurs
+injector.mapSingletonOf(IMyClass, MyClass); //MyClass implements IMyClass
+ ```
 
-<pre>//in the first class to receive injections
+
+```as3 
+//in the first class to receive injections
 [Inject]
-public var myClassInstance:IMyClass</pre>
+public var myClassInstance:IMyClass
+ ```
 
 
-<pre>//in the second class to receive injections
+
+```as3 
+//in the second class to receive injections
 [Inject]
-public var myClassInstance:IMyClass</pre>
+public var myClassInstance:IMyClass
+ ```
+
 
 This injection method is useful for creating classes that are more testable and can take advantage of polymorphism. An example of this can be found below in the "Example Service":#serviceimplementsinterface section.
 
@@ -196,17 +250,26 @@ h3(#mappingwithmediatormap). Injection Mapping with the MediatorMap Class
 
 The MediatorMap class implements IMediatorMap, which provides two methods for mapping your mediators to views and registering them for injection.
 
-<pre>mapView(viewClassOrName:*, mediatorClass:Class, injectViewAs:Class = null, 
-             autoCreate:Boolean = true, autoRemove:Boolean = true):void</pre>
+```as3 
+mapView(viewClassOrName:*, mediatorClass:Class, injectViewAs:Class = null, 
+             autoCreate:Boolean = true, autoRemove:Boolean = true):void
+ ```
+
 
 *mapView* accepts a view class, MyAwesomeWidget, or a fully qualified class name for a view, _com.me.app.view.components::MyAwesomeWidget_ as the first parameter. The second parameter is the Mediator class that will mediate the view component. *[NEED TO PUT IN injectAsView]* The last two parameters autoCreate and autoRemove are boolean switches that provide convenient automatic mediator management.
 
-<pre>//someplace in your application where mapping/configuration occurs
-mediatorMap.mapView(MyAwesomeWidget, MyAwesomeWidgetMediator); </pre>
+```as3 
+//someplace in your application where mapping/configuration occurs
+mediatorMap.mapView(MyAwesomeWidget, MyAwesomeWidgetMediator); 
+ ```
 
-<pre>//somewhere inside of the contextView's display list
+
+```as3 
+//somewhere inside of the contextView's display list
 var myAwesomeWidget:MyAwesomeWidget = new MyAwesomeWidget();
-this.addChild(myAwesomeWidget); //the ADDED_TO_STAGE event is dispatched, which triggers the view component to be mediated</pre>
+this.addChild(myAwesomeWidget); //the ADDED_TO_STAGE event is dispatched, which triggers the view component to be mediated
+ ```
+
 
 This approach utilizes the automated mediation. Manual mediation, and a more in-depth look at this process will be covered later in the "Mediators":#mediators section.
 
@@ -216,19 +279,28 @@ h3(#mappingwithcommandmap). Injection Mapping with the CommandMap Class
 
 The CommandMap class implements ICommandMap, which provides one method for mapping commands to framework events that trigger them.
 
-<pre>mapEvent(eventType:String, commandClass:Class, eventClass:Class = null, oneshot:Boolean = false)</pre>
+```as3 
+mapEvent(eventType:String, commandClass:Class, eventClass:Class = null, oneshot:Boolean = false)
+ ```
+
 
 You will provide the commandMap with a class to execute, the type of event that executes it, and optionally a strong typing for the event and a boolean switch if the command should be executed only a single time and then be unmapped. 
 
 The strongly typed event class optional parameter is used as extra protection against the Flash platforms "magic string" event type system. This will prevent any conflict between events that might have the same String type, but are actually types of different event classes.
 
-<pre>//someplace in your application where mapping/configuration occurs
-commandMap.mapEvent(MyAppDataEvent.DATA_WAS_RECEIVED, MyCoolCommand, MyAppDataEvent); </pre>
+```as3 
+//someplace in your application where mapping/configuration occurs
+commandMap.mapEvent(MyAppDataEvent.DATA_WAS_RECEIVED, MyCoolCommand, MyAppDataEvent); 
+ ```
 
 
-<pre>//in another framework actor an event is dispatched
+
+```as3 
+//in another framework actor an event is dispatched
 //this triggers the mapped command which is subsequently executed
-dispatch(new MyAppDataEvent(MyAppDataEvent.DATA_WAS_RECEIVED, someTypedPayload))</pre>
+dispatch(new MyAppDataEvent(MyAppDataEvent.DATA_WAS_RECEIVED, someTypedPayload))
+ ```
+
 
 
 h2(#thecontext). The Context
@@ -261,7 +333,9 @@ At the heart of any Robotlegs implementation lies the Context. The Context, or C
 			dispatchEvent(new ContextEvent(ContextEvent.STARTUP));
 		}
 	}
-}</pre>
+}
+ ```
+
 
 
 h2(#mvcs). MVCS Reference Implementation
@@ -378,7 +452,9 @@ public class MyChainedCommand extends Command
 		    dispatch( new MyCustomEvent( MyCustomEvent.UPDATED_WITH_NEW_STUFF, model.getCalculatedResponse() ) )
 	}
 }
-</pre>
+
+ ```
+
 
 Using this approach it is possible to chain as many Commands as needed together. In the example above a conditional statement is used. If the condition is not met, the Command is not chained. This provides extreme flexibility within your Commands to perform work on your application.
 
@@ -424,7 +500,10 @@ h3(#manualmediation). Manually Mediation of View Components
 
 There are occasions where the automatic mediation of view components is not desired, or impossible. In these cases, it is possible to manually create the Mediator instance for a class:
 
-<pre>mediatorMap.createMediator(viewComponent);</pre>
+```as3 
+mediatorMap.createMediator(viewComponent);
+ ```
+
 
 The above assumes that the view component was previously mapped to a mediator using the _mapView()_ method of the _mediatorMap_.
 
@@ -499,7 +578,10 @@ h3(#mediatorslisteningfroframeworkevents). Listening for Framework Events
 
 All of the actors in the framework carry an _eventDispatcher_ property that is injected into the class when it has been instantiated. The _eventDispatcher_ is a Mediator's mechanism for sending and receiving framework events. 
 
-<pre>eventMap.mapListener(eventDispatcher, SomeEvent.IT_IS_IMPORTANT, handleFrameworkEvent)</pre>
+```as3 
+eventMap.mapListener(eventDispatcher, SomeEvent.IT_IS_IMPORTANT, handleFrameworkEvent)
+ ```
+
 
 Using this syntax, a Mediator is now listening for _SomeEvent.IT_IS_IMPORTANT_ which will be handled by a method called _handleFrameworkEvent_
 
@@ -517,7 +599,10 @@ h3(#mediatorslisteningforcomponentevents). Listening for View Component Events
 
 A Mediator is responsible for listening to events dispatched by the view component being mediated. This can be a single component, such as a TextField or Button, or a complex hierarchy of nested components. When a view component event has been added to a mediator it will be handled by the method designated to handle the event. As with framework events, the EventMap's mapListener method is the preferred syntax for adding event listeners to a mediator:
 
-<pre>eventMap.mapListener(myMediatedViewComponent, SomeEvent.USER_DID_SOMETHING, handleUserDidSomethingEvent)</pre>
+```as3 
+eventMap.mapListener(myMediatedViewComponent, SomeEvent.USER_DID_SOMETHING, handleUserDidSomethingEvent)
+ ```
+
 
 In response to an event received from a view component, a mediator might:
 
@@ -528,7 +613,10 @@ In response to an event received from a view component, a mediator might:
 
 If you need to redispatch an event dispatched by the view component back into the framework, you can make use of the dispatch method inherited from the Mediator class:
 
-<pre>eventMap.mapListener(myMediatedViewComponent, SomeEvent.USER_DID_SOMETHING, dispatch)</pre>
+```as3 
+eventMap.mapListener(myMediatedViewComponent, SomeEvent.USER_DID_SOMETHING, dispatch)
+ ```
+
 
 h3(#accessingmodelsandservicesfrommediators). Accessing Models and Services via a Mediator
 
@@ -562,15 +650,27 @@ h3(#mappingamodel). Mapping a Model
 There are several methods available on the injector for mapping your Model classes for injection into your framework actors. In addition, these methods can be used for injecting virtually ANY class into your classes.
 
 To map an existing instance for injection that will be treated as a singleton, use the following syntax:
-<pre>injector.mapValue(MyModelClass, myModelClassInstance)</pre>
+```as3 
+injector.mapValue(MyModelClass, myModelClassInstance)
+ ```
+
 
 To map a new instance of a class for each injection, use the following syntax:
-<pre>injector.mapClass(MyModelClass, MyModelClass)</pre>
+```as3 
+injector.mapClass(MyModelClass, MyModelClass)
+ ```
+
 Additionally, this can be used to map interfaces for injection, with a concrete class that implements the interface being injected:
-<pre>injector.mapClass(IMyModelClass, MyModelClass)</pre>
+```as3 
+injector.mapClass(IMyModelClass, MyModelClass)
+ ```
+
 
 To map a singleton instance of an interface or class, use the following syntax:
-<pre>injector.mapSingleton(MyModelClass, MyModelClass)</pre>
+```as3 
+injector.mapSingleton(MyModelClass, MyModelClass)
+ ```
+
 
 It is important to note that when referring to a singleton above, it is not a Singleton. It is not enforced outside of the Context as a Singleton. The injector simply insures that one and only one instance of the class will be injected. This is vital for Model classes that are handling your application data model.
 
@@ -578,7 +678,10 @@ h3(#dispatchingeventsfrommodel). Dispatching Events from a Model
 
 The Model class provides a convenience method _dispatch_ for sending framework events:
 
-<pre>dispatch( new ImportantDataEvent(ImportantDataEvent.IMPORTANT_DATA_UPDATED))</pre>
+```as3 
+dispatch( new ImportantDataEvent(ImportantDataEvent.IMPORTANT_DATA_UPDATED))
+ ```
+
 
 Events can be dispatched for any number of reasons, including but not limited to:
 
@@ -590,22 +693,28 @@ Events can be dispatched for any number of reasons, including but not limited to
 
 The event dispatched above could be caught by a Mediator as follows:
 
-<pre>
+```as3 
+
 override public function onRegister():void
 {
 	eventMap.mapListener(eventDispatcher, ImportantDataEvent.IMPORTANT_DATA_UPDATED, 
            handleImportantDataEvent, ImportantDataEvent);
 }
-</pre>
+
+ ```
+
 
 Or, it could trigger a bound Command, mapped in the context (or elsewhere) as follows:
 
-<pre>
+```as3 
+
 override public function startup():void
 {
 	commandMap.mapEvent(ImportantDataEvent.IMPORTANT_DATA_UPDATED, SomeCommand, ImportantDataEvent);
 }
-</pre>
+
+ ```
+
 
 h3(#listeningforeventsinmodel). Listening for Framework Events in a Model
 
@@ -635,15 +744,27 @@ h3(#mappingservice). Mapping a Service
 There are "several methods available on the injector":#mappingwithinjector for mapping your Service classes for injection into your framework actors. In addition, these methods can be used for injecting virtually ANY class into your classes.
 
 To map an existing instance for injection that will be treated as a singleton, use the following syntax:
-<pre>injector.mapValue(MyServiceClass, myServiceClassInstance)</pre>
+```as3 
+injector.mapValue(MyServiceClass, myServiceClassInstance)
+ ```
+
 
 To map a new instance of a class for each injection, use the following syntax:
-<pre>injector.mapClass(MyServiceClass, MyServiceClass)</pre>
+```as3 
+injector.mapClass(MyServiceClass, MyServiceClass)
+ ```
+
 Additionally, this can be used to map interfaces for injection, with a concrete class that implements the interface being injected:
-<pre>injector.mapClass(IMyServiceClass, MyServiceClass)</pre>
+```as3 
+injector.mapClass(IMyServiceClass, MyServiceClass)
+ ```
+
 
 To map a singleton instance of an interface or class, use the following syntax:
-<pre>injector.mapSingleton(MyServiceClass, MyServiceClass)</pre>
+```as3 
+injector.mapSingleton(MyServiceClass, MyServiceClass)
+ ```
+
 
 It is important to note that when referring to a singleton above, it is not a Singleton. It is not enforced outside of the Context as a Singleton. The injector simply insures that one and only one instance of the class will be injected.
 
@@ -655,13 +776,17 @@ h3(#servicedispatchingframeworkevents). Dispatching Framework Events
 
 The Service class provides a convenience method _dispatch_ for sending framework events:
 
-<pre>dispatch( new ImportantServiceEvent(ImportantServiceEvent.IMPORTANT_SERVICE_EVENT))</pre>
+```as3 
+dispatch( new ImportantServiceEvent(ImportantServiceEvent.IMPORTANT_SERVICE_EVENT))
+ ```
+
 
 h3(#serviceexample). Example Service
 
 The following is the Flickr service class from the "Image Gallery":http://github.com/robotlegs/robotlegs-demos-Bundle/tree/master/FlickrImageGallery/ demo. "The Flickr API AS3 Library":http://code.google.com/p/as3flickrlib/ does a lot of the low level heavy lifting needed to connect to Flickr. This example makes use of that and provides a simple abstraction for use within the scope of the example. 
 
-<pre>package org.robotlegs.demos.imagegallery.remote.services
+```as3 
+package org.robotlegs.demos.imagegallery.remote.services
 {
 	import com.adobe.webapis.flickr.FlickrService;
 	import com.adobe.webapis.flickr.Photo;
@@ -742,11 +867,14 @@ The following is the Flickr service class from the "Image Gallery":http://github
 		}
 		
 	}
-}</pre>
+}
+ ```
+
 
 The FlickrGalleryService provides a very simple interface for connecting to a gallery service. The application can _loadGallery_, _search_, and find out if _searchAvailable_ is true or false. This interface is defined by the IGalleryService interface:
 
-<pre>package org.robotlegs.demos.imagegallery.remote.services
+```as3 
+package org.robotlegs.demos.imagegallery.remote.services
 {
 	public interface IGalleryImageService
 	{
@@ -754,13 +882,16 @@ The FlickrGalleryService provides a very simple interface for connecting to a ga
 		function search(searchTerm:String):void;
 		function get searchAvailable():Boolean;
 	}
-}</pre>
+}
+ ```
+
 
 h4(#serviceimplementsinterface). Services Should Implement an Interface
 
 By creating service classes that implement interfaces, it makes it trivial to switch them out at runtime for testing or providing access to additional services to the end users of the application. For example, the FlickrGalleryService can be easily substituted for an XMLGalleryService:
 
-<pre>package org.robotlegs.demos.imagegallery.remote.services
+```as3 
+package org.robotlegs.demos.imagegallery.remote.services
 {
 	import mx.rpc.AsyncToken;
 	import mx.rpc.Responder;
@@ -821,20 +952,31 @@ By creating service classes that implement interfaces, it makes it trivial to sw
 			trace(event);
 		}
 	}
-}</pre>
+}
+ ```
+
 
 The XML gallery provides access to the same methods as the Flickr and can now be substituted where ever the IGalleryService interface is called for. The services dispatch the same events, and are practically indistinguishable in the final application. In this example, search was not implemented, but the search functionality could be easily implemented in this service as well.
 
 It is recommended that all services implement an interface that defines their API. In framework actors that receive a service as an injected dependency should ask for the interface, and not the concrete implementation:
 
-<pre>injector.mapSingletonOf(IGalleryService, FlickrGalleryService);</pre>
+```as3 
+injector.mapSingletonOf(IGalleryService, FlickrGalleryService);
+ ```
 
-<pre>[Inject]
-public var galleryService:IGalleryService</pre>
+
+```as3 
+[Inject]
+public var galleryService:IGalleryService
+ ```
+
 
 You can easily replace the gallery service utilized by your classes by simply changing the injection:
 
-<pre>injector.mapSingletonOf(IGalleryService, XMLGalleryService);</pre>
+```as3 
+injector.mapSingletonOf(IGalleryService, XMLGalleryService);
+ ```
+
 
 This approach can provide power, flexibility, and enhanced testability to an application.
 
