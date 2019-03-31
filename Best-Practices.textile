@@ -449,7 +449,8 @@ h3(#accessingmediatorviewcomponent). Accessing a Mediator's View Component
 
 When a View Component is added to the stage within a Context's contextView, it is by default mediated automatically based on configuration supplied to the MediatorMap when the mapping was made. In a basic mediator, the _viewComponent_ property is injected with the view component that is being mediated. A Mediator's _viewComponent_ property is of type Object. In most cases, we want access to a strongly typed object to receive the benefits provided by using strongly typed objects. To achieve this, we inject the typed instance of the view component that is being mediated:
 
-<pre>public class GalleryLabelMediator extends Mediator implements IMediator
+```as3
+public class GalleryLabelMediator extends Mediator implements IMediator
 {
 	[Inject]
 	public var myCustomComponent:MyCustomComponent;
@@ -481,7 +482,8 @@ When a View Component is added to the stage within a Context's contextView, it i
 		//relaying the event to the framework
 		dispatch(event)
 	}
-}</pre>
+}
+```
 
 Following this approach we now have easy direct access to the public properties and methods of the mediated view component.
 
